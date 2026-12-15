@@ -2,6 +2,7 @@
  * ptt_isr.c - Radio and control role.
  * Push-to-talk button, any-edge interrupt. The ISR only notifies the control
  * task; debouncing and the state change happen there.
+ * Call ptt_isr_init() after the control task exists (it notifies it once).
  */
 #include "common.h"
 #include "pins.h"
@@ -27,4 +28,9 @@ void ptt_isr_init(void)
     ESP_ERROR_CHECK(gpio_config(&io));
     ESP_ERROR_CHECK(gpio_install_isr_service(0));
     ESP_ERROR_CHECK(gpio_isr_handler_add(PIN_PTT, ptt_isr, NULL));
+
+    /* The ISR only fires on edges, so a button already held at boot would be
+     * missed. One notification from task context makes the control task do a
+     * debounced read of the pin now that it is configured. */
+    xTaskNotifyGive(g_control_task);
 }
