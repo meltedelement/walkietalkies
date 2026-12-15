@@ -5,8 +5,8 @@
  */
 #include <stdio.h>
 #include <string.h>
+#include "common.h"            /* includes freertos/FreeRTOS.h, which must come first */
 #include "freertos/semphr.h"
-#include "common.h"
 #include "config.h"
 #include "stats.h"
 

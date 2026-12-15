@@ -1,15 +1,25 @@
 """Laptop app for the walkie-talkie.
 
-Shows the live status line, sends commands typed at the keyboard, and
-reconnects by itself after a board reset or a pulled cable.
+Split screen in the terminal:
+
+    top     live status from the board (5 updates a second)
+    middle  commands you sent and the board's replies
+    bottom  the command line you type into; status updates never touch it
+
+Reconnects by itself after a board reset or a pulled cable.
 
     python walkie_host.py /dev/cu.usbserial-XXXX
+
+Keys: Enter sends, Up/Down recall earlier commands, Ctrl+U clears the line,
+"quit" or Ctrl+C exits, "help" lists the commands.
 """
 
 import argparse
-import sys
+import curses
+import queue
 import threading
 import time
+from collections import deque
 
 import serial
 
@@ -17,41 +27,72 @@ from protocol import COMMAND_HELP, format_status, parse_status
 
 BAUD = 115200
 RECONNECT_DELAY_S = 1.0
+STALE_AFTER_S = 1.0    # the board sends status every 0.2 s; older than this is flagged
+LOG_LINES = 500        # history of commands and replies kept in memory
+UI_TICK_MS = 50        # screen refresh / keyboard poll interval
+PROMPT = "command: "
+MIN_ROWS, MIN_COLS = 8, 40
+
+# Colour pairs
+GREEN, RED, YELLOW, CYAN = 1, 2, 3, 4
 
 
 class Link:
-    """Serial port that reopens itself when the device goes away."""
+    """Serial port that reopens itself when the board goes away.
 
-    def __init__(self, port: str):
+    A background thread reads lines and puts events on a queue:
+      ("conn", True/False)  connected / disconnected
+      ("line", text)        one line received from the board
+    """
+
+    def __init__(self, port: str, events: queue.Queue):
         self.port = port
+        self.events = events
         self.ser: serial.Serial | None = None
-        self.lock = threading.Lock()
+        self.lock = threading.Lock()  # guards self.ser between the reader and send()
 
-    def open(self) -> None:
-        while self.ser is None:
+    def _open(self) -> serial.Serial:
+        ser = serial.Serial()
+        ser.port = self.port
+        ser.baudrate = BAUD
+        ser.timeout = 0.5
+        # Keep DTR and RTS low: on ESP32 boards these lines drive the
+        # auto-reset circuit, and toggling them on open restarts the board.
+        ser.dtr = False
+        ser.rts = False
+        ser.open()
+        return ser
+
+    def _drop(self) -> None:
+        with self.lock:
+            if self.ser is not None:
+                try:
+                    self.ser.close()
+                except (serial.SerialException, OSError):
+                    pass
+            self.ser = None
+        self.events.put(("conn", False))
+
+    def run(self) -> None:
+        """Reader thread: connect, read lines, reconnect on any error."""
+        while True:
+            if self.ser is None:
+                try:
+                    ser = self._open()
+                except (serial.SerialException, OSError):
+                    time.sleep(RECONNECT_DELAY_S)
+                    continue
+                with self.lock:
+                    self.ser = ser
+                self.events.put(("conn", True))
             try:
-                self.ser = serial.Serial(self.port, BAUD, timeout=0.5)
-                print(f"\n[connected to {self.port}]")
-            except serial.SerialException:
-                time.sleep(RECONNECT_DELAY_S)
-
-    def drop(self) -> None:
-        if self.ser is not None:
-            try:
-                self.ser.close()
-            except serial.SerialException:
-                pass
-        self.ser = None
-        print("\n[disconnected, retrying...]")
-
-    def readline(self) -> str | None:
-        self.open()
-        try:
-            raw = self.ser.readline()
-        except (serial.SerialException, OSError):
-            self.drop()
-            return None
-        return raw.decode(errors="replace").strip() if raw else None
+                raw = self.ser.readline()
+            except (serial.SerialException, OSError, TypeError, AttributeError):
+                self._drop()
+                time.sleep(RECONNECT_DELAY_S)  # don't spin on a port that opens but can't be read
+                continue
+            if raw:
+                self.events.put(("line", raw.decode(errors="replace").strip()))
 
     def send(self, line: str) -> bool:
         with self.lock:
@@ -64,18 +105,204 @@ class Link:
                 return False
 
 
-def reader(link: Link) -> None:
-    """Print status in place; print replies and other lines on their own line."""
-    while True:
-        line = link.readline()
-        if not line:
-            continue
-        status = parse_status(line)
-        if status is not None:
-            sys.stdout.write("\r" + format_status(status) + "   ")
-            sys.stdout.flush()
-        else:
-            print(f"\n< {line}")
+class App:
+    """Draws the three panes and handles the keyboard."""
+
+    def __init__(self, scr, link: Link, events: queue.Queue):
+        self.scr = scr
+        self.link = link
+        self.events = events
+        self.connected = False        # port is open
+        self.announced = False        # data has arrived since the port opened
+        self.status: dict | None = None
+        self.status_time = 0.0
+        self.log: deque[tuple[str, int]] = deque(maxlen=LOG_LINES)
+        self.text = ""                # what is being typed
+        self.history: list[str] = []  # commands sent, for Up/Down
+        self.hist_pos = 0
+
+        curses.curs_set(1)
+        scr.keypad(True)
+        scr.timeout(UI_TICK_MS)
+        if curses.has_colors():
+            curses.start_color()
+            curses.use_default_colors()
+            curses.init_pair(GREEN, curses.COLOR_GREEN, -1)
+            curses.init_pair(RED, curses.COLOR_RED, -1)
+            curses.init_pair(YELLOW, curses.COLOR_YELLOW, -1)
+            curses.init_pair(CYAN, curses.COLOR_CYAN, -1)
+
+        self.show_help()
+
+    # ---------- helpers ----------
+
+    def color(self, pair: int) -> int:
+        return curses.color_pair(pair) if curses.has_colors() else 0
+
+    def add_log(self, text: str, attr: int = 0) -> None:
+        self.log.append((text, attr))
+
+    def show_help(self) -> None:
+        for line in COMMAND_HELP.splitlines():
+            self.add_log(line, curses.A_DIM)
+        self.add_log("help           show this list again", curses.A_DIM)
+
+    def put(self, row: int, col: int, text: str, attr: int = 0) -> None:
+        """Write text clipped to the window (curses errors at the last cell)."""
+        _, cols = self.scr.getmaxyx()
+        if col >= cols - 1:
+            return
+        try:
+            self.scr.addnstr(row, col, text, cols - 1 - col, attr)
+        except curses.error:
+            pass
+
+    # ---------- incoming data ----------
+
+    def drain_events(self) -> None:
+        while True:
+            try:
+                kind, value = self.events.get_nowait()
+            except queue.Empty:
+                return
+            if kind == "conn":
+                self.connected = value
+                if not value:
+                    # Only report a drop after a connection that actually carried data,
+                    # so a port that keeps failing doesn't flood the log.
+                    if self.announced:
+                        self.add_log("[disconnected, retrying...]", self.color(YELLOW))
+                    self.announced = False
+                    self.status = None
+                continue
+            if kind == "line" and value and not self.announced:
+                self.announced = True
+                self.add_log(f"[connected to {self.link.port}]", self.color(GREEN))
+            if kind == "line" and value:
+                status = parse_status(value)
+                if status is not None:
+                    self.status = status
+                    self.status_time = time.monotonic()
+                elif value.startswith("err"):
+                    self.add_log(f"< {value}", self.color(RED))
+                else:
+                    self.add_log(f"< {value}")
+
+    # ---------- keyboard ----------
+
+    def submit(self) -> bool:
+        """Handle Enter. Returns False to quit."""
+        cmd = self.text.strip()
+        self.text = ""
+        if not cmd:
+            return True
+        if not self.history or self.history[-1] != cmd:
+            self.history.append(cmd)
+        self.hist_pos = len(self.history)
+
+        if cmd == "quit":
+            return False
+        if cmd == "help":
+            self.show_help()
+            return True
+
+        self.add_log(f"> {cmd}", self.color(CYAN))
+        if not self.link.send(cmd):
+            self.add_log("[not connected, command not sent]", self.color(YELLOW))
+        return True
+
+    def recall(self, step: int) -> None:
+        if not self.history:
+            return
+        self.hist_pos = max(0, min(len(self.history), self.hist_pos + step))
+        self.text = self.history[self.hist_pos] if self.hist_pos < len(self.history) else ""
+
+    def handle_key(self, key) -> bool:
+        """Returns False to quit."""
+        if key in ("\n", "\r", curses.KEY_ENTER):
+            return self.submit()
+        if key == "\x1b":
+            # Esc is ignored rather than used to quit: arrow keys a terminal
+            # sends in a form curses doesn't recognise also start with Esc,
+            # and must not close the app in the middle of a demo.
+            return True
+        if key in (curses.KEY_BACKSPACE, "\x7f", "\b"):
+            self.text = self.text[:-1]
+        elif key == curses.KEY_UP:
+            self.recall(-1)
+        elif key == curses.KEY_DOWN:
+            self.recall(+1)
+        elif key == "\x15":  # Ctrl+U clears the line
+            self.text = ""
+        elif isinstance(key, str) and key.isprintable():
+            self.text += key
+        return True
+
+    # ---------- drawing ----------
+
+    def status_text(self) -> tuple[str, int]:
+        if not self.connected:
+            return f"waiting for {self.link.port} ...", self.color(YELLOW)
+        if self.status is None:
+            return "connected, waiting for status ...", self.color(YELLOW)
+        text = format_status(self.status)
+        age = time.monotonic() - self.status_time
+        if age > STALE_AFTER_S:
+            return f"{text}   (no update for {age:.0f} s)", self.color(YELLOW)
+        state = self.status.get("state")
+        if state == "TX":
+            return text, self.color(RED) | curses.A_BOLD
+        if state == "RX":
+            return text, self.color(GREEN) | curses.A_BOLD
+        return text, curses.A_BOLD
+
+    def draw(self) -> None:
+        self.scr.erase()
+        rows, cols = self.scr.getmaxyx()
+        if rows < MIN_ROWS or cols < MIN_COLS:
+            self.put(0, 0, f"Window too small: make it at least {MIN_COLS}x{MIN_ROWS}")
+            self.scr.refresh()
+            return
+
+        # Top: title bar and live status
+        link_state = "connected" if self.connected else "not connected"
+        self.put(0, 0, f" walkie host  {self.link.port}  {link_state} ".ljust(cols), curses.A_REVERSE)
+        text, attr = self.status_text()
+        self.put(1, 1, text, attr)
+        self.scr.hline(2, 0, curses.ACS_HLINE, cols)
+
+        # Middle: newest log lines at the bottom of the pane
+        top, bottom = 3, rows - 3
+        height = bottom - top + 1
+        for i, (line, attr) in enumerate(list(self.log)[-height:]):
+            self.put(top + i, 1, line, attr)
+
+        # Bottom: command line, scrolled so the end of the text is visible
+        self.scr.hline(rows - 2, 0, curses.ACS_HLINE, cols)
+        room = cols - len(PROMPT) - 2
+        shown = self.text[-room:] if room > 0 else ""
+        self.put(rows - 1, 0, PROMPT, curses.A_BOLD)
+        self.put(rows - 1, len(PROMPT), shown)
+        try:
+            self.scr.move(rows - 1, min(len(PROMPT) + len(shown), cols - 1))
+        except curses.error:
+            pass
+        self.scr.refresh()
+
+    # ---------- main loop ----------
+
+    def run(self) -> None:
+        while True:
+            self.drain_events()
+            self.draw()
+            try:
+                key = self.scr.get_wch()  # waits up to UI_TICK_MS
+            except curses.error:
+                continue  # no key this tick
+            if key == curses.KEY_RESIZE:
+                continue
+            if not self.handle_key(key):
+                return
 
 
 def main() -> None:
@@ -83,16 +310,14 @@ def main() -> None:
     ap.add_argument("port", help="serial port, e.g. /dev/cu.usbserial-0001")
     args = ap.parse_args()
 
-    link = Link(args.port)
-    threading.Thread(target=reader, args=(link,), daemon=True).start()
+    events: queue.Queue = queue.Queue()
+    link = Link(args.port, events)
+    threading.Thread(target=link.run, daemon=True).start()
 
-    print(COMMAND_HELP)
-    for line in sys.stdin:
-        cmd = line.strip()
-        if cmd == "quit":
-            break
-        if cmd and not link.send(cmd):
-            print("[not connected, command not sent]")
+    try:
+        curses.wrapper(lambda scr: App(scr, link, events).run())
+    except KeyboardInterrupt:
+        pass  # Ctrl+C quits too
 
 
 if __name__ == "__main__":
