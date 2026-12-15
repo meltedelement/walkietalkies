@@ -17,13 +17,22 @@ static bool    s_muted;
 static bool    s_button_ptt;
 static bool    s_host_ptt;
 
+/* The host parser already range-checks, but this task owns the state, so it
+ * enforces the limits itself rather than trusting whatever is on the queue. */
+static uint8_t clamp_u8(int32_t v, uint8_t max)
+{
+    if (v < 0)   return 0;
+    if (v > max) return max;
+    return (uint8_t)v;
+}
+
 static void apply_command(const command_t *cmd)
 {
     switch (cmd->type) {
-    case CMD_PTT:  s_host_ptt = cmd->value != 0;            break;
-    case CMD_VOL:  s_volume   = (uint8_t)cmd->value;        break;
-    case CMD_CH:   s_channel  = (uint8_t)cmd->value;        break;
-    case CMD_MUTE: s_muted    = cmd->value != 0;            break;
+    case CMD_PTT:  s_host_ptt = cmd->value != 0;                   break;
+    case CMD_VOL:  s_volume   = clamp_u8(cmd->value, MAX_VOLUME);  break;
+    case CMD_CH:   s_channel  = clamp_u8(cmd->value, MAX_CHANNEL); break;
+    case CMD_MUTE: s_muted    = cmd->value != 0;                   break;
     }
     playback_set_volume(s_volume);
     radio_set_channel(s_channel);
