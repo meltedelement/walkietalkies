@@ -1,0 +1,4 @@
+pyserial>=3.5
+# used by the existing scripts in tools/
+bleak
+numpy
