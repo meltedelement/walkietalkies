@@ -70,6 +70,7 @@
 #define BLE_CONN_ITVL_MAX    24   /* x 1.25 ms = 30 ms                                          */
 #define BLE_SUPERVISION_TIMEOUT 200  /* x 10 ms = 2 s: how long a dead link takes to be noticed */
 #define BLE_WRITE_TIMEOUT_MS 300  /* wait this long for A's write to be acknowledged            */
+#define STATUS_RELAY_MS      200  /* B sends its counters to A this often (5 per second)         */
 
 /* ---------- Host link ---------- */
 #define HOST_BAUD            115200

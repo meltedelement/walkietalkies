@@ -84,6 +84,7 @@ reset to `IDLE`. Board B advertises and A scans again after every disconnect.
 | --- | --- | --- |
 | B → A | `REQ` | B's button pressed: may I talk? |
 | B → A | `REL` | B's button released |
+| B → A | `STATUS` | B's counters for the laptop's status line, every 200 ms while the link is up. 19 bytes, not part of the arbitration: A just stores them and shows how old they are (`age`) |
 | A → B | `FLOOR <IDLE\|A\|B>` | Floor changed, or the answer to a `REQ` |
 
 These share the control channel with the relay messages (A → B host commands,

@@ -1,12 +1,12 @@
 /**
  * ble_link.c - Radio and control role. The BLE control link between the boards
- * (docs/talk-arbitration.md). Carries ctrl_msg_t only, never audio.
+ * (docs/talk-arbitration.md). Carries control frames (ctrl_msg.h) only, never audio.
  *
  *   Board B = peripheral: advertises one service with one characteristic.
  *   Board A = central: scans for that service, connects, subscribes.
  *
  *   A -> B  GATT write with response   (FLOOR, CTRL_CMD)
- *   B -> A  GATT notification          (REQ, REL)
+ *   B -> A  GATT notification          (REQ, REL, STATUS)
  *
  * Link-layer retransmission means a message is only lost if the link drops.
  * The link counts as up once A has subscribed, so both boards flip to "up"
@@ -72,11 +72,11 @@ static int chr_access(uint16_t conn, uint16_t attr, struct ble_gatt_access_ctxt 
     (void)conn; (void)attr; (void)arg;
     if (ctxt->op != BLE_GATT_ACCESS_OP_WRITE_CHR) return BLE_ATT_ERR_UNLIKELY;
 
-    ctrl_msg_t m;
+    uint8_t  buf[CTRL_FRAME_MAX];
     uint16_t len = OS_MBUF_PKTLEN(ctxt->om);
-    if (len != sizeof m) return BLE_ATT_ERR_INVALID_ATTR_VALUE_LEN;
-    if (ble_hs_mbuf_to_flat(ctxt->om, &m, sizeof m, NULL) != 0) return BLE_ATT_ERR_UNLIKELY;
-    radio_on_ctrl_msg(&m);
+    if (len == 0 || len > sizeof buf) return BLE_ATT_ERR_INVALID_ATTR_VALUE_LEN;
+    if (ble_hs_mbuf_to_flat(ctxt->om, buf, sizeof buf, NULL) != 0) return BLE_ATT_ERR_UNLIKELY;
+    if (!radio_on_ctrl_frame(buf, len)) return BLE_ATT_ERR_INVALID_ATTR_VALUE_LEN;
     return 0;
 }
 
@@ -201,10 +201,11 @@ static int gap_event(struct ble_gap_event *ev, void *arg)
         break;
 
     case BLE_GAP_EVENT_NOTIFY_RX: {                /* A: a message from B */
-        ctrl_msg_t m;
-        if (OS_MBUF_PKTLEN(ev->notify_rx.om) == sizeof m &&
-            ble_hs_mbuf_to_flat(ev->notify_rx.om, &m, sizeof m, NULL) == 0) {
-            radio_on_ctrl_msg(&m);
+        uint8_t  buf[CTRL_FRAME_MAX];
+        uint16_t len = OS_MBUF_PKTLEN(ev->notify_rx.om);
+        if (len > 0 && len <= sizeof buf &&
+            ble_hs_mbuf_to_flat(ev->notify_rx.om, buf, sizeof buf, NULL) == 0) {
+            radio_on_ctrl_frame(buf, len);   /* malformed: dropped there */
         }
         break;
     }
@@ -299,18 +300,20 @@ void ble_link_init(void)
 
 /* ---------- Sending (the only place that sends) ---------- */
 
-static bool send_one(const ctrl_msg_t *m)
+static bool send_one(const ctrl_frame_t *f)
 {
+    size_t len = ctrl_frame_len(f->type);
+    if (len == 0) return false;
     if (s_conn == BLE_HS_CONN_HANDLE_NONE || !s_subscribed) return false;
 
     if (IS_PERIPHERAL) {
-        struct os_mbuf *om = ble_hs_mbuf_from_flat(m, sizeof *m);
+        struct os_mbuf *om = ble_hs_mbuf_from_flat(f->raw, len);
         if (!om) return false;
         return ble_gatts_notify_custom(s_conn, s_chr_handle, om) == 0;
     }
 
     xSemaphoreTake(s_write_done, 0);                         /* clear any stale give */
-    if (ble_gattc_write_flat(s_conn, s_chr_handle, m, sizeof *m, on_write_done, NULL) != 0) {
+    if (ble_gattc_write_flat(s_conn, s_chr_handle, f->raw, len, on_write_done, NULL) != 0) {
         return false;
     }
     /* Wait for the acknowledgement so the next message cannot overtake this one.
@@ -321,11 +324,11 @@ static bool send_one(const ctrl_msg_t *m)
 void ble_link_task(void *arg)
 {
     (void)arg;
-    ctrl_msg_t m;
+    ctrl_frame_t f;
     for (;;) {
-        xQueueReceive(g_ctrl_tx_queue, &m, portMAX_DELAY);
-        if (!send_one(&m)) {
-            ESP_LOGW(TAG, "control message type %u not sent (link down or busy)", (unsigned)m.type);
+        xQueueReceive(g_ctrl_tx_queue, &f, portMAX_DELAY);
+        if (!send_one(&f)) {
+            ESP_LOGW(TAG, "control message type %u not sent (link down or busy)", (unsigned)f.type);
         }
     }
 }

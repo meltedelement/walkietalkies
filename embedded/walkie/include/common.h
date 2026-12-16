@@ -67,7 +67,7 @@ typedef enum {
 
 /* Same three values as the arbiter's floor_owner_t (ctrl_msg.h): one enum, so
  * common.h and arbiter.h can be included together. */
-typedef floor_owner_t floor_t;       /* see docs/talk-arbitration.md */       /* see docs/talk-arbitration.md */
+typedef floor_owner_t floor_t;       /* see docs/talk-arbitration.md */
 
 typedef struct {
     radio_state_t state;
@@ -96,8 +96,8 @@ extern QueueHandle_t g_tx_queue;      /* capture -> radio,   audio_packet_t */
 extern QueueHandle_t g_rx_queue;      /* radio -> playback,  audio_packet_t */
 extern QueueHandle_t g_cmd_queue;     /* host -> control,    command_t      */
 extern QueueHandle_t g_status_queue;  /* control -> host,    status_t (len 1) */
-extern QueueHandle_t g_ctrl_tx_queue; /* control -> radio,   ctrl_msg_t: to the other board */
-extern QueueHandle_t g_ctrl_rx_queue; /* radio -> control,   ctrl_msg_t: from the other board */
+extern QueueHandle_t g_ctrl_tx_queue; /* control -> radio,   ctrl_frame_t: to the other board */
+extern QueueHandle_t g_ctrl_rx_queue; /* radio -> control,   ctrl_frame_t: from the other board */
 
 extern TaskHandle_t g_capture_task;
 extern TaskHandle_t g_playback_task;

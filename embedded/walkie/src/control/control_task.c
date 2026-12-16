@@ -38,6 +38,12 @@ static uint32_t  s_blink_until;   /* LED blinks until this time (ms), 0 = not bl
 static uint32_t  s_blink_start;
 static uint32_t  s_last_rx;       /* radio_rx_count() at the previous pass */
 
+/* Board A: B's latest counters, as relayed over BLE. Board B: when it last sent them. */
+static board_status_t s_b;
+static bool      s_b_valid;
+static uint32_t  s_b_last_ms;
+static uint32_t  s_status_tx_ms;
+
 static uint32_t now_ms(void)
 {
     return (uint32_t)(xTaskGetTickCount() * portTICK_PERIOD_MS);
@@ -51,6 +57,8 @@ static uint8_t clamp_u8(int32_t v, uint8_t max)
     if (v > max) return max;
     return (uint8_t)v;
 }
+
+static uint16_t sat_u16(uint32_t v) { return v > UINT16_MAX ? UINT16_MAX : (uint16_t)v; }
 
 /* ---------- Acting on arbiter output ---------- */
 
@@ -102,21 +110,67 @@ static void drain_commands(void)
     while (xQueueReceive(g_cmd_queue, &cmd, 0) == pdTRUE) apply_command(&cmd);
 }
 
+/* B's counters, relayed here for the laptop's status line (board A only). */
+static void on_status_msg(const status_msg_t *m, uint32_t now)
+{
+    s_b = (board_status_t){
+        .state = (radio_state_t)(m->state_mute & 0x3),
+        .vol   = m->vol,
+        .mute  = (m->state_mute & 0x4) != 0,
+        .level = m->level,
+        .rx    = m->rx,
+        .lost  = m->lost,
+        .under = m->under,
+        .over  = m->over,
+        .busy  = m->busy,
+    };
+    s_b_valid   = true;
+    s_b_last_ms = now;
+}
+
 static void drain_ctrl_messages(uint32_t now)
 {
-    ctrl_msg_t m;
-    while (xQueueReceive(g_ctrl_rx_queue, &m, 0) == pdTRUE) {
-        if (m.type == CTRL_CMD) {
+    ctrl_frame_t f;
+    while (xQueueReceive(g_ctrl_rx_queue, &f, 0) == pdTRUE) {
+        switch (f.type) {
+        case CTRL_CMD:
             if (THIS_ROLE == ROLE_B) {           /* relayed by A: apply as our own */
-                command_t cmd = { .target = THIS_BOARD, .type = (cmd_type_t)m.floor, .value = m.req_id };
+                command_t cmd = { .target = THIS_BOARD, .type = (cmd_type_t)f.msg.floor, .value = f.msg.req_id };
                 apply_local(&cmd);
             }
-            continue;
+            break;
+        case CTRL_STATUS:
+            if (THIS_ROLE == ROLE_A) on_status_msg(&f.status, now);
+            break;
+        default: {                               /* REQ, REL, FLOOR: the arbiter's */
+            arb_out_t out;
+            arb_on_msg(&s_arb, &f.msg, now, &out);
+            handle_out(&out, now);
         }
-        arb_out_t out;
-        arb_on_msg(&s_arb, &m, now, &out);
-        handle_out(&out, now);
+        }
     }
+}
+
+/* Board B: send our counters to A, STATUS_RELAY_MS apart. Dropped if the link is
+ * down or the queue is full; the next one is only 200 ms away. */
+static void send_status_to_a(const board_status_t *own, uint32_t now)
+{
+    if (THIS_ROLE != ROLE_B || !s_arb.link) return;
+    if ((uint32_t)(now - s_status_tx_ms) < STATUS_RELAY_MS) return;
+    s_status_tx_ms = now;
+
+    status_msg_t m = {
+        .type       = CTRL_STATUS,
+        .state_mute = (uint8_t)((own->state & 0x3) | (own->mute ? 0x4 : 0)),
+        .vol        = own->vol,
+        .level      = own->level,
+        .rx         = own->rx,
+        .lost       = own->lost,
+        .under      = sat_u16(own->under),
+        .over       = sat_u16(own->over),
+        .busy       = sat_u16(own->busy),
+    };
+    radio_send_status(&m);
 }
 
 static void check_link(uint32_t now)
@@ -161,7 +215,7 @@ static void drive_outputs(uint32_t now)
     led_set(s_talking || blink_phase_on(now));
 }
 
-static void publish_status(void)
+static void publish_status(uint32_t now)
 {
     board_status_t own = {
         .state = s_state,
@@ -179,14 +233,18 @@ static void publish_status(void)
         .floor = s_arb.owner,
     };
     /* This board's numbers go in the slot for its own letter. Board A's laptop
-     * shows both. TODO: B's counters have to reach A over the link (a relay
-     * message that carries them); until then A's `b` stays invalid. */
+     * shows both: B's arrive over BLE (`b_valid` stays false until the first
+     * ones do, and `b_age_ms` says how stale they are). B has no laptop; its
+     * status is only kept for completeness and sent on to A. */
     if (THIS_ROLE == ROLE_A) {
-        st.a = own;
-        st.b_valid = false;
+        st.a        = own;
+        st.b        = s_b;
+        st.b_valid  = s_b_valid;
+        st.b_age_ms = s_b_valid ? (uint32_t)(now - s_b_last_ms) : 0;
     } else {
-        st.b = own;
+        st.b       = own;
         st.b_valid = true;
+        send_status_to_a(&own, now);
     }
     xQueueOverwrite(g_status_queue, &st);  /* host always reads the latest */
 }
@@ -230,6 +288,6 @@ void control_task(void *arg)
         handle_out(&out, now);
 
         drive_outputs(now);
-        publish_status();
+        publish_status(now);
     }
 }

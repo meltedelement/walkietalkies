@@ -36,10 +36,12 @@ static int      button = 1;            /* 1 = released (pull-up), 0 = pressed */
 static uint32_t notify;                /* what the ISR would have counted     */
 static command_t cmdq[16];
 static int      cmd_n;
-static ctrl_msg_t ctrl_in[16];         /* messages "from the other board"     */
+static ctrl_frame_t ctrl_in[16];       /* messages "from the other board"     */
 static int      ctrl_in_n;
 static ctrl_msg_t ctrl_out[32];        /* messages the task sent to it        */
 static int      ctrl_out_n;
+static status_msg_t status_out[64];    /* status messages the task sent (board B) */
+static int      status_out_n;
 static bool     link_up = true;
 static bool     stress_on;
 
@@ -69,11 +71,16 @@ static void send_to(board_t target, cmd_type_t type, int32_t value)
 {
     cmdq[cmd_n++] = (command_t){ .target = target, .type = type, .value = value };
 }
-static void send(cmd_type_t type, int32_t value) { send_to(BOARD_A, type, value); }
+__attribute__((unused)) static void send(cmd_type_t type, int32_t value) { send_to(BOARD_A, type, value); }
 
 static void from_peer(ctrl_type_t type, uint8_t floor, uint8_t req_id)
 {
-    ctrl_in[ctrl_in_n++] = (ctrl_msg_t){ .type = (uint8_t)type, .floor = floor, .req_id = req_id };
+    ctrl_in[ctrl_in_n++] = (ctrl_frame_t){ .msg = { .type = (uint8_t)type, .floor = floor, .req_id = req_id } };
+}
+__attribute__((unused)) static void from_peer_status(status_msg_t m)
+{
+    m.type = CTRL_STATUS;
+    ctrl_in[ctrl_in_n++] = (ctrl_frame_t){ .status = m };
 }
 
 /* Last message the task sent, or NULL */
@@ -102,8 +109,8 @@ BaseType_t xQueueReceive(QueueHandle_t q, void *buf, TickType_t ticks)
 {
     if (q == g_ctrl_rx_queue) {                      /* never waits in this task */
         if (!ctrl_in_n) return pdFALSE;
-        memcpy(buf, &ctrl_in[0], sizeof(ctrl_msg_t));
-        memmove(&ctrl_in[0], &ctrl_in[1], (size_t)(--ctrl_in_n) * sizeof(ctrl_msg_t));
+        memcpy(buf, &ctrl_in[0], sizeof(ctrl_frame_t));
+        memmove(&ctrl_in[0], &ctrl_in[1], (size_t)(--ctrl_in_n) * sizeof(ctrl_frame_t));
         return pdTRUE;
     }
     if (cmd_n) return pop_cmd(buf);
@@ -146,6 +153,11 @@ bool     radio_rx_active(void)          { return rx_active; }
 void     led_set(bool on)               { led_on = on; }
 bool     radio_link_up(void)            { return link_up; }
 void     stress_set(bool on)            { stress_on = on; }
+bool     radio_send_status(const status_msg_t *m)
+{
+    if (status_out_n < 64) status_out[status_out_n++] = *m;
+    return true;
+}
 bool     radio_send_ctrl(const ctrl_msg_t *m)
 {
     if (ctrl_out_n < 32) ctrl_out[ctrl_out_n++] = *m;
@@ -153,6 +165,8 @@ bool     radio_send_ctrl(const ctrl_msg_t *m)
 }
 
 /* ---------- Scenarios ---------- */
+
+#ifndef BOARD_IS_B   /* ---- built as board A (the default) ---- */
 
 static void s_defaults(uint32_t ms)
 {
@@ -342,6 +356,99 @@ static void s_no_link_press(uint32_t ms)
     }
 }
 
+/* ---------- B's counters arriving over BLE ---------- */
+
+static void s_b_status(uint32_t ms)
+{
+    AT(30)  { CHECK(!last_status.b_valid); }                                     /* nothing yet: "B none" */
+    AT(50)  from_peer_status((status_msg_t){ .state_mute = STATE_RX | 0x4, .vol = 4, .level = 77,
+                                             .rx = 900, .lost = 5, .under = 2, .over = 1, .busy = 3 });
+    AT(70)  {
+        CHECK(last_status.b_valid);
+        CHECK(last_status.b.state == STATE_RX && last_status.b.mute && last_status.b.vol == 4);
+        CHECK(last_status.b.level == 77 && last_status.b.rx == 900 && last_status.b.lost == 5);
+        CHECK(last_status.b.under == 2 && last_status.b.over == 1 && last_status.b.busy == 3);
+        CHECK(last_status.b_age_ms <= 30);
+        CHECK(last_status.a.vol == DEFAULT_VOLUME && !last_status.a.mute);       /* A's own numbers untouched */
+    }
+    AT(370) { CHECK(last_status.b_age_ms >= 300 && last_status.b_age_ms <= 340); }   /* it ages */
+    AT(400) from_peer_status((status_msg_t){ .vol = 6, .rx = 1000 });
+    AT(420) { CHECK(last_status.b.vol == 6 && last_status.b.rx == 1000 && !last_status.b.mute);
+              CHECK(last_status.b_age_ms <= 40); }                               /* and a new one resets the age */
+}
+
+static void s_b_status_survives_link_drop(uint32_t ms)
+{
+    AT(50)  from_peer_status((status_msg_t){ .vol = 3, .rx = 10 });
+    AT(100) link_up = false;
+    AT(300) {
+        CHECK(!last_status.link);
+        CHECK(last_status.b_valid && last_status.b.vol == 3);                    /* last known values stay */
+        CHECK(last_status.b_age_ms >= 200);                                      /* but are visibly stale   */
+    }
+}
+
+#else                /* ---- built as board B (-DBOARD_IS_B) ---- */
+
+static void sb_counters(uint32_t ms)
+{
+    AT(5)    { fake_level = 412; fake_rx = 1250; fake_lost = 3; fake_under = 70000; fake_over = 1; }
+    AT(1050) {
+        CHECK(status_out_n >= 4 && status_out_n <= 6);                           /* about 5 per second */
+        const status_msg_t *m = &status_out[status_out_n - 1];
+        CHECK(m->type == CTRL_STATUS && m->vol == DEFAULT_VOLUME && m->state_mute == STATE_IDLE);
+        CHECK(m->level == 412 && m->rx == 1250 && m->lost == 3);
+        CHECK(m->under == UINT16_MAX);                                           /* saturates, never wraps */
+        CHECK(m->over == 1 && m->busy == 0);
+    }
+}
+
+static void sb_no_link(uint32_t ms)
+{
+    AT(1)    link_up = false;
+    AT(1050) { CHECK(status_out_n == 0); CHECK(!last_status.link); }
+}
+
+static void sb_relayed_commands(uint32_t ms)
+{
+    AT(50)  from_peer(CTRL_CMD, CMD_VOL, 4);
+    AT(60)  from_peer(CTRL_CMD, CMD_MUTE, 1);
+    AT(80)  { CHECK(pb_vol == 4 && pb_muted); CHECK(last_status.b.vol == 4 && last_status.b.mute); }
+    AT(500) {
+        CHECK(status_out_n >= 1);
+        const status_msg_t *m = &status_out[status_out_n - 1];
+        CHECK(m->vol == 4 && (m->state_mute & 0x4));                             /* A sees them in B's counters */
+    }
+    AT(520) from_peer(CTRL_CMD, CMD_VOL, 200);
+    AT(540) { CHECK(pb_vol == MAX_VOLUME); }                                     /* clamped on B too */
+}
+
+static void sb_state_bits(uint32_t ms)
+{
+    AT(50)  rx_active = true;
+    AT(450) {
+        const status_msg_t *m = &status_out[status_out_n - 1];
+        CHECK((m->state_mute & 0x3) == STATE_RX && !(m->state_mute & 0x4));
+    }
+}
+
+static uint8_t req;
+static void sb_press_asks_a(uint32_t ms)      /* B must ask A, and talk only once A says yes */
+{
+    AT(100) press();
+    AT(150) {
+        CHECK(last_out() && last_out()->type == CTRL_REQ);
+        CHECK(!cap_tx);                                                          /* not talking yet */
+        req = last_out() ? last_out()->req_id : 0;
+    }
+    AT(160) from_peer(CTRL_FLOOR, FLOOR_B, req);
+    AT(190) { CHECK(cap_tx && pb_muted && led_on); CHECK(last_status.b.state == STATE_TX); }
+    AT(300) release();
+    AT(350) { CHECK(!cap_tx); CHECK(last_out() && last_out()->type == CTRL_REL); }
+}
+
+#endif
+
 typedef struct {
     const char *name;
     void      (*script)(uint32_t);
@@ -350,6 +457,7 @@ typedef struct {
 } scenario_t;
 
 static const scenario_t SCENARIOS[] = {
+#ifndef BOARD_IS_B
     { "defaults after boot",               s_defaults,           100, false },
     { "press and release, 20 ms debounce", s_press_release,      400, false },
     { "contact bounce settles pressed",    s_bounce,             200, false },
@@ -365,6 +473,15 @@ static const scenario_t SCENARIOS[] = {
     { "audio from B keeps the floor",      s_b_audio_keeps_floor, 1000, false },
     { "link drops while talking",          s_link_down,          300, false },
     { "press with no link only blinks",    s_no_link_press,      300, false },
+    { "B's counters arrive and age",       s_b_status,           450, false },
+    { "B's counters stale after link drop", s_b_status_survives_link_drop, 350, false },
+#else
+    { "B sends its counters 5 per second", sb_counters,         1100, false },
+    { "B sends nothing with no link",      sb_no_link,          1100, false },
+    { "B applies commands relayed by A",   sb_relayed_commands,  600, false },
+    { "B reports its state in the counters", sb_state_bits,      500, false },
+    { "B asks A before talking",           sb_press_asks_a,      400, false },
+#endif
 };
 
 static int run_scenario(const scenario_t *s)

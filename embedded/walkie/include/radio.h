@@ -17,10 +17,14 @@ bool radio_rx_active(void);     /* a packet arrived in the last RX_ACTIVE_TIMEOU
 /* Link to the other board, for the control task (ctrl_link.c). Nothing here blocks. */
 bool radio_link_up(void);                      /* is the board-to-board link connected      */
 void radio_set_link(bool up);                  /* called by whatever owns the link          */
-bool radio_send_ctrl(const ctrl_msg_t *m);     /* queue a message for the other board;
+bool radio_send_ctrl(const ctrl_msg_t *m);     /* queue a control message for the other board;
                                                   false if the queue is full (dropped)      */
-bool radio_on_ctrl_msg(const ctrl_msg_t *m);   /* the link's receive callback calls this:
-                                                  copies into g_ctrl_rx_queue and returns   */
+bool radio_send_status(const status_msg_t *m); /* queue B's counters for A (same rules)     */
+bool radio_on_ctrl_frame(const uint8_t *data, uint16_t len);
+                                               /* the link's receive callback calls this:
+                                                  checks the length, copies into
+                                                  g_ctrl_rx_queue and returns; false if
+                                                  malformed or the queue is full            */
 
 /* BLE control link (ble_link.c). Board B is built with -DBOARD_IS_B. */
 void ble_link_init(void);        /* NimBLE up, start advertising (B) or scanning (A); after radio_init() */

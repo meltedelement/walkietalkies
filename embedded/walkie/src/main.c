@@ -27,8 +27,8 @@ void app_main(void)
     g_rx_queue     = xQueueCreate(RX_QUEUE_LEN, sizeof(audio_packet_t));
     g_cmd_queue    = xQueueCreate(CMD_QUEUE_LEN, sizeof(command_t));
     g_status_queue = xQueueCreate(1, sizeof(status_t));
-    g_ctrl_tx_queue = xQueueCreate(CTRL_QUEUE_LEN, sizeof(ctrl_msg_t));
-    g_ctrl_rx_queue = xQueueCreate(CTRL_QUEUE_LEN, sizeof(ctrl_msg_t));
+    g_ctrl_tx_queue = xQueueCreate(CTRL_QUEUE_LEN, sizeof(ctrl_frame_t));
+    g_ctrl_rx_queue = xQueueCreate(CTRL_QUEUE_LEN, sizeof(ctrl_frame_t));
     configASSERT(g_tx_queue && g_rx_queue && g_cmd_queue && g_status_queue);
     configASSERT(g_ctrl_tx_queue && g_ctrl_rx_queue);
 

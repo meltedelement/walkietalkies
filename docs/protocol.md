@@ -60,7 +60,7 @@ Status, device to host, 5 times a second, one line for both boards:
 st link=up floor=A | A state=TX vol=6 mute=off level=412 rx=1250 lost=3 under=0 over=0 busy=0 | B state=RX vol=4 mute=on level=0 rx=1300 lost=2 under=1 over=0 busy=1 age=180
 ```
 
-Before B's counters have reached A, B's section is just `B none`.
+Before B's counters have reached A, B's section is just `B none`. `under`, `over` and `busy` for B stop at 65535 instead of wrapping (they travel in 16 bits).
 
 | Field | Meaning |
 | --- | --- |
@@ -73,7 +73,7 @@ Before B's counters have reached A, B's section is just `B none`.
 | `under` | Playback underruns (silence played because no packet was ready) |
 | `over` | Capture overruns (TX queue was full, block dropped) |
 | `busy` | PTT presses refused because the other board had the floor |
-| `age` | How old B's numbers are, in ms (B sends them to A over BLE) |
+| `age` | How old B's numbers are, in ms. B sends them to A over BLE every 200 ms, so a healthy value is 0-250. It keeps growing if the link drops, and B's last values stay on screen until it returns |
 
 The struct behind it is `status_t` in `common.h`: `link`, `floor`, a
 `board_status_t` for each board, `b_valid` and `b_age_ms`. A's control task
