@@ -29,6 +29,8 @@ Defined as `audio_packet_t` in `embedded/walkie/include/common.h`.
 - BLE retransmits until a packet arrives, so a bad link shows up as late audio
   first, not lost audio. The sender drops new packets once 8 (160 ms) are
   waiting in NimBLE (the Bluetooth controller holds a few more); the receiver sees those as a gap in `seq` and counts them in `lost`.
+- After a stall the late packets arrive together. The jitter buffer skips one every
+  0.5 s until the playback delay is back to normal (`jitter_buffer.c`).
 
 ### How lost packets are counted
 

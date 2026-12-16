@@ -50,6 +50,7 @@
 #define CMD_QUEUE_LEN        8
 #define CTRL_QUEUE_LEN       8   /* board-to-board control messages, each direction */
 #define JB_START_PACKETS     3   /* jitter buffer: start playing at 60 ms queued */
+#define JB_CATCH_UP_BLOCKS   25  /* more than that queued for this long (0.5 s): skip a packet to cut the delay */
 #define JB_MAX_FILL          5   /* lost packets in a row to replace with silence; more = a new sender */
 
 /* ---------- Loss counting (seq_track.h) ---------- */
