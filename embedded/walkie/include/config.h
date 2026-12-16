@@ -50,7 +50,8 @@
 /* ---------- Host link ---------- */
 #define HOST_BAUD            115200
 #define HOST_STATUS_PERIOD_MS 200  /* 5 status lines per second */
-#define HOST_LINE_MAX        64
+#define HOST_LINE_MAX        64   /* command and reply lines */
+#define HOST_STATUS_MAX      320  /* status line with both boards, worst case ~280 */
 
 /* ---------- Stats / stress ---------- */
 #define STATS_PERIOD_MS      5000

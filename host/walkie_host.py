@@ -2,7 +2,8 @@
 
 Split screen in the terminal:
 
-    top     live status from the board (5 updates a second)
+    top     live status of both boards (5 updates a second); the laptop is
+            plugged into board A, which relays board B's numbers
     middle  commands you sent and the board's replies
     bottom  the command line you type into; status updates never touch it
 
@@ -23,7 +24,7 @@ from collections import deque
 
 import serial
 
-from protocol import COMMAND_HELP, format_status, parse_status
+from protocol import COMMAND_HELP, format_board, format_header, parse_status
 
 BAUD = 115200
 RECONNECT_DELAY_S = 1.0
@@ -31,7 +32,8 @@ STALE_AFTER_S = 1.0    # the board sends status every 0.2 s; older than this is 
 LOG_LINES = 500        # history of commands and replies kept in memory
 UI_TICK_MS = 50        # screen refresh / keyboard poll interval
 PROMPT = "command: "
-MIN_ROWS, MIN_COLS = 8, 40
+MIN_ROWS, MIN_COLS = 10, 40
+STATUS_ROWS = 3       # link/floor, board A, board B
 
 # Colour pairs
 GREEN, RED, YELLOW, CYAN = 1, 2, 3, 4
@@ -145,7 +147,7 @@ class App:
     def show_help(self) -> None:
         for line in COMMAND_HELP.splitlines():
             self.add_log(line, curses.A_DIM)
-        self.add_log("help           show this list again", curses.A_DIM)
+        self.add_log("help                   show this list again", curses.A_DIM)
 
     def put(self, row: int, col: int, text: str, attr: int = 0) -> None:
         """Write text clipped to the window (curses errors at the last cell)."""
@@ -240,21 +242,32 @@ class App:
 
     # ---------- drawing ----------
 
-    def status_text(self) -> tuple[str, int]:
+    def board_attr(self, board: dict | None) -> int:
+        state = board.get("state") if board else None
+        if state == "TX":
+            return self.color(RED) | curses.A_BOLD
+        if state == "RX":
+            return self.color(GREEN) | curses.A_BOLD
+        return curses.A_BOLD if board else curses.A_DIM
+
+    def status_rows(self) -> list[tuple[str, int]]:
+        """The STATUS_ROWS lines at the top: link and floor, then one per board."""
         if not self.connected:
-            return f"waiting for {self.link.port} ...", self.color(YELLOW)
+            return [(f"waiting for {self.link.port} ...", self.color(YELLOW))]
         if self.status is None:
-            return "connected, waiting for status ...", self.color(YELLOW)
-        text = format_status(self.status)
+            return [("connected, waiting for status ...", self.color(YELLOW))]
+        header, header_attr = format_header(self.status), curses.A_BOLD
         age = time.monotonic() - self.status_time
         if age > STALE_AFTER_S:
-            return f"{text}   (no update for {age:.0f} s)", self.color(YELLOW)
-        state = self.status.get("state")
-        if state == "TX":
-            return text, self.color(RED) | curses.A_BOLD
-        if state == "RX":
-            return text, self.color(GREEN) | curses.A_BOLD
-        return text, curses.A_BOLD
+            header, header_attr = f"{header}   (no update for {age:.0f} s)", self.color(YELLOW)
+        elif self.status.get("link") != "up":
+            header_attr = self.color(YELLOW)
+        a, b = self.status.get("a"), self.status.get("b")
+        return [
+            (header, header_attr),
+            (format_board("A", a), self.board_attr(a)),
+            (format_board("B", b), self.board_attr(b)),
+        ]
 
     def draw(self) -> None:
         self.scr.erase()
@@ -267,12 +280,12 @@ class App:
         # Top: title bar and live status
         link_state = "connected" if self.connected else "not connected"
         self.put(0, 0, f" walkie host  {self.link.port}  {link_state} ".ljust(cols), curses.A_REVERSE)
-        text, attr = self.status_text()
-        self.put(1, 1, text, attr)
-        self.scr.hline(2, 0, curses.ACS_HLINE, cols)
+        for i, (text, attr) in enumerate(self.status_rows()):
+            self.put(1 + i, 1, text, attr)
+        self.scr.hline(1 + STATUS_ROWS, 0, curses.ACS_HLINE, cols)
 
         # Middle: newest log lines at the bottom of the pane
-        top, bottom = 3, rows - 3
+        top, bottom = 2 + STATUS_ROWS, rows - 3
         height = bottom - top + 1
         for i, (line, attr) in enumerate(list(self.log)[-height:]):
             self.put(top + i, 1, line, attr)

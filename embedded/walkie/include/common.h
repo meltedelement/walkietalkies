@@ -27,21 +27,36 @@ typedef struct __attribute__((packed)) {
 
 _Static_assert(sizeof(audio_packet_t) == 166, "audio packet must be 166 bytes");
 
-/* ---------- Host -> control commands (command queue) ---------- */
+/* ---------- Host -> control commands (command queue) ----------
+ *
+ * The laptop is plugged into board A only. Every command names the board it
+ * is for: A's control task applies BOARD_A commands itself and forwards
+ * BOARD_B commands to B over the BLE link. PTT is the physical buttons only.
+ */
 
 typedef enum {
-    CMD_PTT,    /* value: 1 = on, 0 = off */
-    CMD_VOL,    /* value: 0-10            */
-    CMD_CH,     /* value: 0-9             */
-    CMD_MUTE,   /* value: 1 = on, 0 = off */
+    BOARD_A,
+    BOARD_B,
+} board_t;
+
+typedef enum {
+    CMD_VOL,     /* value: 0-10                                        */
+    CMD_MUTE,    /* value: 1 = on, 0 = off                             */
+    CMD_STRESS,  /* value: 1 = on, 0 = off (only queued for board B)   */
+    CMD_STATS,   /* value unused         (only queued for board B)     */
 } cmd_type_t;
 
 typedef struct {
+    board_t    target;
     cmd_type_t type;
     int32_t    value;
 } command_t;
 
-/* ---------- Control -> host status (length-1 queue, xQueueOverwrite) ---------- */
+/* ---------- Control -> host status (length-1 queue, xQueueOverwrite) ----------
+ *
+ * One combined status for both boards. A's control task fills `a` from its
+ * own values and copies B's latest counters (relayed over BLE) into `b`.
+ */
 
 typedef enum {
     STATE_IDLE,
@@ -49,15 +64,31 @@ typedef enum {
     STATE_RX,
 } radio_state_t;
 
+typedef enum {
+    FLOOR_IDLE,  /* nobody is talking */
+    FLOOR_A,
+    FLOOR_B,
+} floor_t;       /* see docs/talk-arbitration.md */
+
 typedef struct {
     radio_state_t state;
-    uint8_t  ch;
     uint8_t  vol;
-    uint16_t level;  /* mic level, peak of last block           */
-    uint32_t rx;     /* packets received on our channel         */
-    uint32_t lost;   /* packets missing from the sequence       */
-    uint32_t under;  /* playback underruns (played silence)     */
-    uint32_t over;   /* capture overruns (TX queue was full)    */
+    bool     mute;
+    uint16_t level;  /* mic level, peak of last block              */
+    uint32_t rx;     /* audio packets received from the other board */
+    uint32_t lost;   /* packets missing from the sequence          */
+    uint32_t under;  /* playback underruns (played silence)        */
+    uint32_t over;   /* capture overruns (TX queue was full)       */
+    uint32_t busy;   /* PTT presses refused because the floor was taken */
+} board_status_t;
+
+typedef struct {
+    bool           link;      /* BLE link between the boards is up            */
+    floor_t        floor;     /* who has the channel (A's copy is the real one) */
+    board_status_t a;
+    board_status_t b;         /* only meaningful when b_valid                   */
+    bool           b_valid;   /* false until B's counters have arrived once     */
+    uint32_t       b_age_ms;  /* how old B's counters are                       */
 } status_t;
 
 /* ---------- Queue and task handles, created in main.c ---------- */

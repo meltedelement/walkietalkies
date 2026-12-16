@@ -1,7 +1,9 @@
 /**
  * host_task.c - Host and evidence role.
  * Reads command lines from USB serial, replies ok/err, sends a status line
- * 5 times a second. Writes never block, so a pulled cable stalls nothing.
+ * covering both boards 5 times a second (see docs/protocol.md). Status and
+ * replies never wait for room, so a pulled cable stalls nothing; only the
+ * requested stats report waits, for a bounded time.
  * Core 0, priority 3.
  */
 #include <string.h>
@@ -25,6 +27,24 @@ static void send_line(const char *s)
     }
 }
 
+/*
+ * The stats report is about 1 kB, as big as the whole TX buffer, so it is
+ * sent a line at a time and waits for room. Only on request, and the UART
+ * always drains at 115200 baud (no flow control), so the wait is bounded:
+ * about 90 ms for the whole report. The next status line is just late.
+ */
+static void send_report(const char *report)
+{
+    const char *p = report;
+    while (*p) {
+        const char *nl = strchr(p, '\n');
+        size_t len = nl ? (size_t)(nl - p) + 1 : strlen(p);
+        uart_write_bytes(HOST_UART, p, len);
+        if (!nl) uart_write_bytes(HOST_UART, "\n", 1);
+        p += len;
+    }
+}
+
 static void handle_line(const char *line)
 {
     command_t cmd = {0};
@@ -32,18 +52,21 @@ static void handle_line(const char *line)
 
     switch (protocol_parse(line, &cmd, reply, sizeof(reply))) {
     case PARSE_QUEUE:
+        /* Board A's settings, and everything for board B (A's control task
+         * relays it over BLE; B's stats report comes back the same way). */
         if (xQueueSend(g_cmd_queue, &cmd, 0) != pdTRUE) {
             strncpy(reply, "err busy", sizeof(reply));
         }
         break;
     case PARSE_LOCAL:
-        if (strcmp(reply, "stress") == 0) {
+        if (cmd.type == CMD_STRESS) {
             stress_set(cmd.value != 0);
-            strncpy(reply, "ok", sizeof(reply));
         } else {
+            /* "stats a": reply first, then the report, then "end" */
             static char report[1024];
             stats_report(report, sizeof(report));
-            send_line(report);
+            send_line("ok stats a\n");
+            send_report(report);
             strncpy(reply, "end", sizeof(reply));
         }
         break;
@@ -59,7 +82,7 @@ void host_task(void *arg)
     (void)arg;
     char line[HOST_LINE_MAX];
     size_t pos = 0;
-    char status_buf[128];
+    static char status_buf[HOST_STATUS_MAX];
     status_t st;
 
     uart_config_t cfg = {
