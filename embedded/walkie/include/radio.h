@@ -8,7 +8,10 @@ void radio_init(void);          /* Wi-Fi station + ESP-NOW + broadcast peer; cal
 void radio_task(void *arg);
 void radio_set_channel(uint8_t ch);
 uint32_t radio_rx_count(void);
-uint32_t radio_lost_count(void);
+uint32_t radio_lost_count(void);       /* packets missing from the sequence (seq_track.h) */
+uint32_t radio_resync_count(void);     /* sender restarts seen: jumps too big to be loss  */
+uint32_t radio_late_count(void);       /* duplicates / out-of-order packets               */
+uint32_t radio_send_fail_count(void);  /* esp_now_send() refused the packet               */
 bool radio_rx_active(void);     /* a packet arrived in the last RX_ACTIVE_TIMEOUT_MS */
 
 /* Link to the other board, for the control task (ctrl_link.c). Nothing here blocks. */

@@ -41,6 +41,10 @@
 #define CTRL_QUEUE_LEN       8   /* board-to-board control messages, each direction */
 #define JB_START_PACKETS     3   /* jitter buffer: start playing at 60 ms queued */
 
+/* ---------- Loss counting (seq_track.h) ---------- */
+#define SEQ_MAX_GAP          50   /* a forward gap up to this is loss (50 = 1 s of audio)   */
+#define SEQ_SILENCE_MS       500  /* quiet this long: next packet starts a new baseline     */
+
 /* ---------- Control ---------- */
 #define DEBOUNCE_MS          20
 #define CONTROL_PERIOD_MS    10

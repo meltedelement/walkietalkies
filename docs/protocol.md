@@ -14,6 +14,21 @@ Defined as `audio_packet_t` in `embedded/walkie/include/common.h`.
 
 8.3 kB/s, about 66 kbit/s on air.
 
+### How lost packets are counted
+
+Done by the receiver from `seq` (`seq_track.c`, tested in `embedded/tests/seq_sim`):
+
+| What arrives | Counted as |
+| --- | --- |
+| The next `seq` | Nothing |
+| A forward gap of 1 to 50 (up to 1 s of audio) | That many lost packets |
+| First packet after 500 ms of quiet | New baseline: not loss. Covers a new push-to-talk burst and a board that was switched off and on |
+| A forward jump of more than 50 | Sender restarted: `resync`, not loss |
+| A `seq` just behind the expected one | `late` (duplicate or out of order), not loss |
+
+Limit: an outage longer than 500 ms is not counted as loss, because it looks the
+same as a new burst. `lost` is for radio drops during a call.
+
 ## Host protocol (USB serial, 115200 baud, one line per message)
 
 Device side: `src/host/protocol.c`, `src/host/host_task.c`. Host side:
