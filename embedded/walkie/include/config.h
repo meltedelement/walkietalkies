@@ -12,6 +12,8 @@
 /* ---------- Mic ---------- */
 #define MIC_OVERSAMPLE       2   /* ADC runs at 32 kHz: its DMA driver refuses less than 20 kHz */
 #define MIC_POOL_FRAMES      4   /* frames that can wait for the capture task: 80 ms */
+#define MIC_GAIN             16  /* 12-bit readings to 16-bit samples. TODO: tune with the real mic */
+#define DC_FILTER_SHIFT      8   /* DC average over 2^8 samples: removes sound below about 10 Hz */
 
 /* ---------- Speaker ---------- */
 #define SPEAKER_TIMER_HZ     10000000  /* 0.1 us ticks: 625 per sample at 16 kHz */
