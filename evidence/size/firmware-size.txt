@@ -1,16 +1,22 @@
-Firmware size, board firebeetle32 (ESP-IDF 6.1.0, release build)
-Captured 2026-12-16 13:52 from branch host-protocol on top of commit 287a36c, i.e. the firmware in the commit that adds this file
-Note: built with the temporary control_task.c patch (uncommitted) so the branch compiles.
-Audio capture/playback are still stubs; the radio is still the old ESP-NOW (Wi-Fi) code.
+Firmware size (ESP-IDF 6.1.0, release build)
+Captured 2026-12-16 21:19 from branch host-protocol at commit a331ee0 (same as main):
+real mic (ADC DMA) and speaker (DAC timer ISR), audio and control over BLE (NimBLE), no Wi-Fi.
 
 == Build summary (pio run) ==
-RAM:   [=         ]   8.9% (used 47376 bytes from 532480 bytes)
-Flash: [========  ]  75.3% (used 789677 bytes from 1048576 bytes)
+Board A (env firebeetle32):
+RAM:   [=         ]   7.4% (used 39280 bytes from 532480 bytes)
+Flash: [===       ]  32.7% (used 502821 bytes from 1536000 bytes)
+Board B (env firebeetle32_b, -DBOARD_IS_B):
+RAM:   [=         ]   7.4% (used 39344 bytes from 532480 bytes)
+Flash: [===       ]  32.8% (used 503881 bytes from 1536000 bytes)
   RAM  = static data + bss out of 520 KB internal SRAM (heap and task stacks not included)
-  Flash = app image out of the 1 MB factory app partition
+  Flash = app image out of the 1.5 MB factory app partition (partitions_singleapp_large.csv)
 
-== Sections (pio run -t size) ==
+== Sections, board A (pio run -t size) ==
    text	   data	    bss	    dec	    hex	filename
- 685964	 123756	  29105	 838825	  ccca9	.pio/build/firebeetle32/firmware.elf
+ 411185	  91948	  18449	 521582	  7f56e	.pio/build/firebeetle32/firmware.elf
   Raw ELF section totals. On the ESP32 some of these sections live in IRAM or flash,
   so they do not add up to the RAM figure above; use the build summary for the slide.
+
+History: 75.3% of 1 MB with stub audio and ESP-NOW (Wi-Fi); 96.0% with Wi-Fi
+and BLE together; 32.7% of 1.5 MB once audio moved to BLE and Wi-Fi was removed.
