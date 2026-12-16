@@ -47,6 +47,7 @@
 #define RAW_RX_QUEUE_LEN     8   /* ESP-NOW callback -> radio task */
 #define CMD_QUEUE_LEN        8
 #define JB_START_PACKETS     3   /* jitter buffer: start playing at 60 ms queued */
+#define JB_MAX_FILL          5   /* lost packets in a row to replace with silence; more = a new sender */
 
 /* ---------- Control ---------- */
 #define DEBOUNCE_MS          20
