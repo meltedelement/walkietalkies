@@ -10,17 +10,27 @@ Split screen in the terminal:
 Reconnects by itself after a board reset or a pulled cable.
 
     python walkie_host.py /dev/cu.usbserial-XXXX
+    python walkie_host.py /dev/cu.usbserial-XXXX --log             # evidence/logs/session-<time>.csv
+    python walkie_host.py /dev/cu.usbserial-XXXX --log run1.csv    # or name the file
+
+With --log, every line from the board (status lines included), every command
+sent and every connect/disconnect is written to a CSV file as it happens,
+timestamped when it arrived: columns time, t_s (seconds since start), dir
+(rx = from the board, tx = sent, info = link events), text.
 
 Keys: Enter sends, Up/Down recall earlier commands, Ctrl+U clears the line,
 "quit" or Ctrl+C exits, "help" lists the commands.
 """
 
 import argparse
+import csv
 import curses
 import queue
 import threading
 import time
 from collections import deque
+from datetime import datetime
+from pathlib import Path
 
 import serial
 
@@ -35,6 +45,8 @@ PROMPT = "command: "
 MIN_ROWS, MIN_COLS = 10, 40
 STATUS_ROWS = 3       # link/floor, board A, board B
 
+DEFAULT_LOG_DIR = Path(__file__).resolve().parent.parent / "evidence" / "logs"
+
 # Colour pairs
 GREEN, RED, YELLOW, CYAN = 1, 2, 3, 4
 
@@ -43,8 +55,9 @@ class Link:
     """Serial port that reopens itself when the board goes away.
 
     A background thread reads lines and puts events on a queue:
-      ("conn", True/False)  connected / disconnected
-      ("line", text)        one line received from the board
+      ("conn", True/False, t)  connected / disconnected
+      ("line", text, t)        one line received from the board
+    t is time.time() when it happened, so the log is not off by a UI tick.
     """
 
     def __init__(self, port: str, events: queue.Queue):
@@ -73,7 +86,7 @@ class Link:
                 except (serial.SerialException, OSError):
                     pass
             self.ser = None
-        self.events.put(("conn", False))
+        self.events.put(("conn", False, time.time()))
 
     def run(self) -> None:
         """Reader thread: connect, read lines, reconnect on any error."""
@@ -86,7 +99,7 @@ class Link:
                     continue
                 with self.lock:
                     self.ser = ser
-                self.events.put(("conn", True))
+                self.events.put(("conn", True, time.time()))
             try:
                 raw = self.ser.readline()
             except (serial.SerialException, OSError, TypeError, AttributeError):
@@ -94,7 +107,7 @@ class Link:
                 time.sleep(RECONNECT_DELAY_S)  # don't spin on a port that opens but can't be read
                 continue
             if raw:
-                self.events.put(("line", raw.decode(errors="replace").strip()))
+                self.events.put(("line", raw.decode(errors="replace").strip(), time.time()))
 
     def send(self, line: str) -> bool:
         with self.lock:
@@ -107,13 +120,35 @@ class Link:
                 return False
 
 
+class SessionLog:
+    """CSV record of a session for evidence/: time, t_s, dir, text."""
+
+    def __init__(self, path: Path):
+        path.parent.mkdir(parents=True, exist_ok=True)
+        self.path = path
+        self.file = open(path, "w", newline="", encoding="utf-8")
+        self.writer = csv.writer(self.file)
+        self.start = time.time()
+        self.writer.writerow(["time", "t_s", "dir", "text"])
+        self.file.flush()
+
+    def write(self, t: float, direction: str, text: str) -> None:
+        stamp = datetime.fromtimestamp(t).isoformat(timespec="milliseconds")
+        self.writer.writerow([stamp, f"{t - self.start:.3f}", direction, text])
+        self.file.flush()  # a crash or Ctrl+C keeps everything up to here
+
+    def close(self) -> None:
+        self.file.close()
+
+
 class App:
     """Draws the three panes and handles the keyboard."""
 
-    def __init__(self, scr, link: Link, events: queue.Queue):
+    def __init__(self, scr, link: Link, events: queue.Queue, log: SessionLog | None = None):
         self.scr = scr
         self.link = link
         self.events = events
+        self.session_log = log
         self.connected = False        # port is open
         self.announced = False        # data has arrived since the port opened
         self.status: dict | None = None
@@ -164,9 +199,14 @@ class App:
     def drain_events(self) -> None:
         while True:
             try:
-                kind, value = self.events.get_nowait()
+                kind, value, t = self.events.get_nowait()
             except queue.Empty:
                 return
+            if self.session_log:
+                if kind == "conn":
+                    self.session_log.write(t, "info", "connected" if value else "disconnected")
+                elif value:
+                    self.session_log.write(t, "rx", value)
             if kind == "conn":
                 self.connected = value
                 if not value:
@@ -209,7 +249,11 @@ class App:
             return True
 
         self.add_log(f"> {cmd}", self.color(CYAN))
-        if not self.link.send(cmd):
+        sent = self.link.send(cmd)
+        if self.session_log:
+            self.session_log.write(time.time(), "tx" if sent else "info",
+                                   cmd if sent else f"not sent (not connected): {cmd}")
+        if not sent:
             self.add_log("[not connected, command not sent]", self.color(YELLOW))
         return True
 
@@ -279,7 +323,8 @@ class App:
 
         # Top: title bar and live status
         link_state = "connected" if self.connected else "not connected"
-        self.put(0, 0, f" walkie host  {self.link.port}  {link_state} ".ljust(cols), curses.A_REVERSE)
+        logging = f"  logging to {self.session_log.path.name}" if self.session_log else ""
+        self.put(0, 0, f" walkie host  {self.link.port}  {link_state}{logging} ".ljust(cols), curses.A_REVERSE)
         for i, (text, attr) in enumerate(self.status_rows()):
             self.put(1 + i, 1, text, attr)
         self.scr.hline(1 + STATUS_ROWS, 0, curses.ACS_HLINE, cols)
@@ -321,16 +366,28 @@ class App:
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("port", help="serial port, e.g. /dev/cu.usbserial-0001")
+    ap.add_argument("--log", nargs="?", const="", metavar="FILE",
+                    help="save the session as CSV; no FILE = evidence/logs/session-<time>.csv")
     args = ap.parse_args()
+
+    log = None
+    if args.log is not None:
+        path = Path(args.log) if args.log else \
+            DEFAULT_LOG_DIR / f"session-{datetime.now():%Y%m%d-%H%M%S}.csv"
+        log = SessionLog(path)
 
     events: queue.Queue = queue.Queue()
     link = Link(args.port, events)
     threading.Thread(target=link.run, daemon=True).start()
 
     try:
-        curses.wrapper(lambda scr: App(scr, link, events).run())
+        curses.wrapper(lambda scr: App(scr, link, events, log).run())
     except KeyboardInterrupt:
         pass  # Ctrl+C quits too
+    finally:
+        if log:
+            log.close()
+            print(f"session log saved to {log.path}")
 
 
 if __name__ == "__main__":
