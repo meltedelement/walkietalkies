@@ -1,7 +1,7 @@
 # Push-to-talk and talk arbitration
 
 Spec for the PTT buttons, their ISR, and how the two boards decide who may
-talk. For whoever owns the PTT ISR and the control task (Radio and control).
+talk. For whoever owns the PTT ISR and the control task (Bluetooth and control).
 
 ## Context
 
@@ -67,14 +67,24 @@ capturing audio when the grant arrives, so no speech is lost.
 
 ## BLE control messages
 
-Sent on the control characteristic (the one that carries the mode byte today),
-using **writes with response** so a message is only lost if the link itself
-drops.
+Sent on one GATT characteristic (`embedded/walkie/src/radio/ble_link.c`). A is
+the central, B the peripheral, and a peripheral cannot write to the central, so
+the two directions use different mechanisms:
+
+- **A → B:** GATT write with response. A waits for the acknowledgement before
+  sending the next message, so order is kept.
+- **B → A:** GATT notification (A subscribes after connecting).
+
+Both are delivered by the link layer, which retransmits until acknowledged, so a
+message is only lost if the link itself drops. The link counts as **up** once A
+has subscribed; any disconnect takes it **down** on both boards, which then
+reset to `IDLE`. Board B advertises and A scans again after every disconnect.
 
 | Direction | Message | Meaning |
 | --- | --- | --- |
 | B → A | `REQ` | B's button pressed: may I talk? |
 | B → A | `REL` | B's button released |
+| B → A | `STATUS` | B's counters for the laptop's status line, every 200 ms while the link is up. 19 bytes, not part of the arbitration: A just stores them and shows how old they are (`age`) |
 | A → B | `FLOOR <IDLE\|A\|B>` | Floor changed, or the answer to a `REQ` |
 
 These share the control channel with the relay messages (A → B host commands,

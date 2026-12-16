@@ -13,7 +13,7 @@ checked against the FireBeetle pinout.
 | Second board | Identical wiring | [ ] |
 
 Notes:
-- Mic must be on ADC1: ADC2 cannot be read while Wi-Fi / ESP-NOW runs.
+- Mic must be on ADC1: ADC2 is shared with the Wi-Fi driver and cannot be read while it runs. ADC1 is safe with Bluetooth or Wi-Fi.
 - PTT must not be on GPIO34–39: those have no internal pull-ups.
 
 Add photos of the wired boards here.
