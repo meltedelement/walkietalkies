@@ -70,6 +70,33 @@ static void test(const char *name, const char *arrivals, const char *want, int w
     }
 }
 
+/* One long talk in which the link stalls for stall_blocks, then delivers everything
+ * it held back. Checks the delay (recorded to played) at the end of the talk. */
+static void test_delay(const char *name, int stall_at, int stall_blocks, int want_delay, int max_dropped)
+{
+    int sent = 0, delay = -1, dropped = 0;
+
+    s_count = 0;
+    jb_reset();
+    for (int block = 0; block < 500; block++) {
+        bool stalled = block >= stall_at && block < stall_at + stall_blocks;
+        for (; !stalled && sent <= block; sent++) {
+            if (s_count < RX_QUEUE_LEN) s_queue[s_count++] = (audio_packet_t){ .seq = (uint16_t)sent };
+            else dropped++;
+        }
+        audio_packet_t pkt;
+        bool underrun;
+        if (jb_next(&pkt, &underrun)) delay = block - pkt.seq;
+    }
+
+    int ok = delay == want_delay && dropped <= max_dropped;
+    printf("%s  %s\n      delay at the end %d ms, dropped %d\n", ok ? "ok  " : "FAIL", name, delay * BLOCK_MS, dropped);
+    if (!ok) {
+        printf("      want %d ms, at most %d dropped\n", want_delay * BLOCK_MS, max_dropped);
+        s_failed++;
+    }
+}
+
 int main(void)
 {
     test("waits for 3, then plays steadily",
@@ -88,6 +115,12 @@ int main(void)
          "1111x11111", "--1234-678", 0);
     test("a second talk starts cleanly",
          "1111................1111....", "--1234----------------5678--", 0);
+
+    const int normal = JB_START_PACKETS - 1;
+    test_delay("no stall: normal delay",                      0, 0, normal, 0);
+    test_delay("a 100 ms stall does not delay the rest",    100, 5, normal, 0);
+    test_delay("a stall as the talk starts: same",            0, 7, normal, 0);
+    test_delay("a stall that fills the queue: no run of drops", 100, 8, normal, 1);
 
     printf("%s\n", s_failed ? "FAILED" : "all passed");
     return s_failed ? EXIT_FAILURE : EXIT_SUCCESS;
