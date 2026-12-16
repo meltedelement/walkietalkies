@@ -67,9 +67,18 @@ capturing audio when the grant arrives, so no speech is lost.
 
 ## BLE control messages
 
-Sent on the control characteristic (the one that carries the mode byte today),
-using **writes with response** so a message is only lost if the link itself
-drops.
+Sent on one GATT characteristic (`embedded/walkie/src/radio/ble_link.c`). A is
+the central, B the peripheral, and a peripheral cannot write to the central, so
+the two directions use different mechanisms:
+
+- **A → B:** GATT write with response. A waits for the acknowledgement before
+  sending the next message, so order is kept.
+- **B → A:** GATT notification (A subscribes after connecting).
+
+Both are delivered by the link layer, which retransmits until acknowledged, so a
+message is only lost if the link itself drops. The link counts as **up** once A
+has subscribed; any disconnect takes it **down** on both boards, which then
+reset to `IDLE`. Board B advertises and A scans again after every disconnect.
 
 | Direction | Message | Meaning |
 | --- | --- | --- |

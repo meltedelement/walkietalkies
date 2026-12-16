@@ -36,6 +36,7 @@ USB serial. FreeRTOS on ESP-IDF, written in C.
 | Radio | 7 | 0 | TX queue item / ESP-NOW receive | 4096 |
 | Control | 5 | 1 | PTT notification / command queue | 3072 |
 | Host comms | 3 | 0 | Serial line / status every 200 ms | 4096 |
+| BLE link | 6 | 0 | Control message on `g_ctrl_tx_queue` | 3072 |
 | Stress (test only) | 2 | 1 | `stress on` | 2048 |
 | Stats | 1 | 0 | Every 5 s | 4096 |
 

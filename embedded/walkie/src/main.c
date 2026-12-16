@@ -35,6 +35,7 @@ void app_main(void)
     timing_init();
     led_init();
     radio_init();
+    ble_link_init();   /* after Wi-Fi: both share the radio, see sdkconfig.defaults */
 
     /* Core 1: hard 20 ms deadlines */
     xTaskCreatePinnedToCore(capture_task,  "capture",  STACK_CAPTURE,  NULL, PRIO_CAPTURE,  &g_capture_task,  CORE_AUDIO);
@@ -43,6 +44,7 @@ void app_main(void)
 
     /* Core 0: everything that can stall */
     xTaskCreatePinnedToCore(radio_task,    "radio",    STACK_RADIO,    NULL, PRIO_RADIO,    NULL, CORE_COMMS);
+    xTaskCreatePinnedToCore(ble_link_task, "blelink",  STACK_BLELINK,  NULL, PRIO_BLELINK,  NULL, CORE_COMMS);
     xTaskCreatePinnedToCore(host_task,     "host",     STACK_HOST,     NULL, PRIO_HOST,     NULL, CORE_COMMS);
     xTaskCreatePinnedToCore(stats_task,    "stats",    STACK_STATS,    NULL, PRIO_STATS,    NULL, CORE_COMMS);
     xTaskCreatePinnedToCore(stress_task,   "stress",   STACK_STRESS,   NULL, PRIO_STRESS,   NULL, STRESS_CORE);

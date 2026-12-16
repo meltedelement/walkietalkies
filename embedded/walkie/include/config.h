@@ -20,6 +20,7 @@
 #define PRIO_CONTROL         5   /* human-speed events                               */
 #define PRIO_HOST            3   /* display only, must survive the cable being pulled */
 #define PRIO_STATS           1   /* reporting only                                   */
+#define PRIO_BLELINK         6   /* control messages between boards: human-speed, but above host */
 #define PRIO_STRESS          2   /* CPU hog for the overload test, below everything real */
 
 /* ---------- Stack sizes in bytes (replace with measured high-water marks + margin) ---------- */
@@ -29,6 +30,7 @@
 #define STACK_CONTROL        3072
 #define STACK_HOST           4096
 #define STACK_STATS          4096
+#define STACK_BLELINK        3072
 #define STACK_STRESS         2048
 
 /* ---------- Queues ---------- */
@@ -54,6 +56,12 @@
 #define MAX_TALK_MS           60000 /* free the floor after this long held; 0 = no limit      */
 #define LED_BLINK_MS          300   /* blink after a refused press: total time ...            */
 #define LED_BLINK_HALF_MS     50    /* ... and on/off phase length                            */
+
+/* ---------- BLE control link between the boards (src/radio/ble_link.c) ---------- */
+#define BLE_CONN_ITVL_MIN    12   /* x 1.25 ms = 15 ms: a REQ/FLOOR round trip is 1-2 intervals */
+#define BLE_CONN_ITVL_MAX    24   /* x 1.25 ms = 30 ms                                          */
+#define BLE_SUPERVISION_TIMEOUT 200  /* x 10 ms = 2 s: how long a dead link takes to be noticed */
+#define BLE_WRITE_TIMEOUT_MS 300  /* wait this long for A's write to be acknowledged            */
 
 /* ---------- Host link ---------- */
 #define HOST_BAUD            115200

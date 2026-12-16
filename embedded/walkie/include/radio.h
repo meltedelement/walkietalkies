@@ -18,3 +18,7 @@ bool radio_send_ctrl(const ctrl_msg_t *m);     /* queue a message for the other 
                                                   false if the queue is full (dropped)      */
 bool radio_on_ctrl_msg(const ctrl_msg_t *m);   /* the link's receive callback calls this:
                                                   copies into g_ctrl_rx_queue and returns   */
+
+/* BLE control link (ble_link.c). Board B is built with -DBOARD_IS_B. */
+void ble_link_init(void);        /* NimBLE up, start advertising (B) or scanning (A); after radio_init() */
+void ble_link_task(void *arg);   /* sends everything queued on g_ctrl_tx_queue, one message at a time   */
