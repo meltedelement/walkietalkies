@@ -5,10 +5,12 @@ one per target, so anyone can flash without a toolchain:
 
 | File | Built from |
 | --- | --- |
-| `walkie.bin` | `embedded/walkie` |
+| `walkie_a.bin` | `embedded/walkie`, env `firebeetle32` (board A) |
+| `walkie_b.bin` | `embedded/walkie`, env `firebeetle32_b` (board B) |
 | `tone_test.bin` | `embedded/tests/tone_test` |
 | `loopback_test.bin` | `embedded/tests/loopback_test` |
-| `espnow_ping.bin` | `embedded/tests/espnow_ping` |
+| `ble_ping_a.bin` | `embedded/tests/ble_ping`, env `firebeetle32` (board A) |
+| `ble_ping_b.bin` | `embedded/tests/ble_ping`, env `firebeetle32_b` (board B) |
 
 Flash with `sh flash.sh <name>` from the repo root (merged image at `0x0`).
 Commit message should say which git commit the binaries were built from.

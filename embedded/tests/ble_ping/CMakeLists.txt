@@ -1,0 +1,5 @@
+cmake_minimum_required(VERSION 3.16.0)
+# Same settings as the main firmware (Bluetooth on, 1 ms tick)
+set(SDKCONFIG_DEFAULTS "${CMAKE_CURRENT_LIST_DIR}/../../walkie/sdkconfig.defaults")
+include($ENV{IDF_PATH}/tools/cmake/project.cmake)
+project(ble_ping)
