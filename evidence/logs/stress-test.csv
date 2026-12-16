@@ -1,246 +1,301 @@
 time,t_s,dir,text
-2026-12-16T13:51:33.592,0.003,info,connected
-2026-12-16T13:51:33.775,0.186,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:51:33.975,0.386,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:51:34.175,0.586,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:51:34.375,0.786,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:51:34.575,0.986,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:51:34.775,1.186,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:51:34.975,1.386,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:51:35.175,1.586,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:51:35.375,1.786,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:51:35.575,1.986,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:51:35.775,2.186,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:51:35.975,2.386,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:51:36.175,2.586,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:51:36.375,2.786,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:51:36.575,2.986,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:51:36.775,3.186,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:51:36.975,3.386,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:51:37.175,3.586,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:51:37.375,3.786,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:51:37.575,3.986,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:51:37.775,4.186,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:51:37.975,4.386,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:51:38.175,4.586,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:51:38.375,4.786,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:51:38.575,4.986,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:51:38.775,5.186,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:51:38.975,5.386,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:51:39.175,5.586,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:51:39.375,5.786,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:51:39.575,5.986,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:51:39.596,6.006,tx,stats a
-2026-12-16T13:51:39.601,6.012,rx,ok stats a
-2026-12-16T13:51:39.607,6.017,rx,"tasks: cpu % of one core over the last 5.0 s, stack in bytes"
-2026-12-16T13:51:39.609,6.020,rx,task          core prio   cpu%  stack free/size
-2026-12-16T13:51:39.612,6.023,rx,wifi             0   23    0.0   4876
-2026-12-16T13:51:39.618,6.028,rx,esp_timer        0   22    0.0   3632
-2026-12-16T13:51:39.620,6.031,rx,sys_evt          0   20    0.0   2260
-2026-12-16T13:51:39.623,6.034,rx,radio            0    7    0.0   3384/4096
-2026-12-16T13:51:39.626,6.037,rx,host             0    3    0.1   3036/4096
-2026-12-16T13:51:39.632,6.042,rx,ipc0             0    1    0.0    412
-2026-12-16T13:51:39.634,6.045,rx,stats            0    1    0.0   2976/4096
-2026-12-16T13:51:39.637,6.048,rx,IDLE0            0    0   99.7    984
-2026-12-16T13:51:39.640,6.051,rx,ipc1             1   24    0.0    532
-2026-12-16T13:51:39.645,6.056,rx,capture          1   10    0.3   3504/4096
-2026-12-16T13:51:39.648,6.059,rx,playback         1   10    0.1   3496/4096
-2026-12-16T13:51:39.651,6.062,rx,control          1    5    0.3   2560/3072
-2026-12-16T13:51:39.656,6.067,rx,stress           1    2    0.0   1640/2048
-2026-12-16T13:51:39.659,6.070,rx,IDLE1            1    0   99.2   1092
-2026-12-16T13:51:39.662,6.073,rx,tcpip            -   18    0.0   2716
-2026-12-16T13:51:39.665,6.075,rx,Tmr Svc          -    1    0.0   1600
-2026-12-16T13:51:39.676,6.087,rx,timing capture last 5.0 s: n=250 period 20000-20000us work_max=54us | since boot: n=2500 period 18387-21613us work_max=89us
-2026-12-16T13:51:39.688,6.099,rx,timing playback last 5.0 s: n=250 period 20000-20000us work_max=7us | since boot: n=2500 period 18387-21613us work_max=34us
-2026-12-16T13:51:39.688,6.099,rx,end
-2026-12-16T13:51:39.775,6.186,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:51:39.975,6.386,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:51:40.175,6.586,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:51:40.375,6.786,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:51:40.575,6.986,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:51:40.775,7.186,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:51:40.975,7.386,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:51:41.175,7.586,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:51:41.375,7.786,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:51:41.575,7.986,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:51:41.634,8.044,tx,stress a on
-2026-12-16T13:51:41.640,8.050,rx,ok stress a=on
-2026-12-16T13:51:41.775,8.186,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:51:41.975,8.386,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:51:42.175,8.586,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:51:42.375,8.786,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:51:42.575,8.986,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:51:42.775,9.186,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:51:42.975,9.386,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:51:43.175,9.586,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:51:43.375,9.786,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:51:43.575,9.986,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:51:43.775,10.186,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:51:43.975,10.386,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:51:44.175,10.586,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:51:44.375,10.786,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:51:44.575,10.986,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:51:44.775,11.186,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:51:44.975,11.386,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:51:45.175,11.586,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:51:45.375,11.786,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:51:45.575,11.986,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:51:45.775,12.186,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:51:45.975,12.386,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:51:46.175,12.586,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:51:46.375,12.786,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:51:46.575,12.986,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:51:46.775,13.186,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:51:46.975,13.386,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:51:47.175,13.586,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:51:47.375,13.786,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:51:47.575,13.986,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:51:47.775,14.186,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:51:47.975,14.386,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:51:48.175,14.586,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:51:48.375,14.786,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:51:48.575,14.986,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:51:48.775,15.186,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:51:48.975,15.386,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:51:49.175,15.586,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:51:49.375,15.786,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:51:49.575,15.986,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:51:49.775,16.186,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:51:49.975,16.386,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:51:50.175,16.586,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:51:50.375,16.786,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:51:50.575,16.986,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:51:50.775,17.186,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:51:50.975,17.386,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:51:51.176,17.586,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:51:51.376,17.786,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:51:51.575,17.986,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:51:51.775,18.186,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:51:51.975,18.386,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:51:52.175,18.586,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:51:52.375,18.786,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:51:52.575,18.986,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:51:52.683,19.094,tx,stats a
-2026-12-16T13:51:52.688,19.099,rx,ok stats a
-2026-12-16T13:51:52.694,19.105,rx,"tasks: cpu % of one core over the last 5.0 s, stack in bytes"
-2026-12-16T13:51:52.697,19.107,rx,task          core prio   cpu%  stack free/size
-2026-12-16T13:51:52.700,19.110,rx,wifi             0   23    0.0   4876
-2026-12-16T13:51:52.705,19.116,rx,esp_timer        0   22    0.0   3632
-2026-12-16T13:51:52.708,19.118,rx,sys_evt          0   20    0.0   2260
-2026-12-16T13:51:52.711,19.121,rx,radio            0    7    0.0   3384/4096
-2026-12-16T13:51:52.714,19.124,rx,host             0    3    0.1   3036/4096
-2026-12-16T13:51:52.719,19.130,rx,ipc0             0    1    0.0    412
-2026-12-16T13:51:52.722,19.132,rx,stats            0    1    0.0   2976/4096
-2026-12-16T13:51:52.725,19.135,rx,IDLE0            0    0   99.7    984
-2026-12-16T13:51:52.727,19.138,rx,ipc1             1   24    0.0    532
-2026-12-16T13:51:52.733,19.143,rx,capture          1   10    0.3   3504/4096
-2026-12-16T13:51:52.736,19.146,rx,playback         1   10    0.1   3496/4096
-2026-12-16T13:51:52.738,19.149,rx,control          1    5    0.3   2560/3072
-2026-12-16T13:51:52.744,19.155,rx,stress           1    2   94.3   1608/2048
-2026-12-16T13:51:52.747,19.157,rx,IDLE1            1    0    4.8   1092
-2026-12-16T13:51:52.750,19.160,rx,tcpip            -   18    0.0   2716
-2026-12-16T13:51:52.752,19.163,rx,Tmr Svc          -    1    0.0   1600
-2026-12-16T13:51:52.763,19.174,rx,timing capture last 5.0 s: n=250 period 20000-20000us work_max=54us | since boot: n=3001 period 18387-21613us work_max=89us
-2026-12-16T13:51:52.775,19.185,rx,timing playback last 5.0 s: n=250 period 20000-20000us work_max=7us | since boot: n=3001 period 18387-21613us work_max=34us
-2026-12-16T13:51:52.775,19.185,rx,end
-2026-12-16T13:51:52.783,19.194,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:51:52.975,19.386,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:51:53.175,19.586,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:51:53.375,19.786,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:51:53.576,19.986,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:51:53.776,20.186,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:51:53.975,20.386,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:51:54.176,20.586,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:51:54.375,20.786,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:51:54.575,20.986,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:51:54.716,21.126,tx,stress a off
-2026-12-16T13:51:54.722,21.133,rx,ok stress a=off
-2026-12-16T13:51:54.775,21.186,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:51:54.975,21.386,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:51:55.176,21.586,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:51:55.375,21.786,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:51:55.576,21.986,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:51:55.775,22.186,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:51:55.975,22.386,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:51:56.175,22.586,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:51:56.375,22.786,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:51:56.575,22.986,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:51:56.776,23.186,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:51:56.976,23.386,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:51:57.176,23.586,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:51:57.375,23.786,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:51:57.576,23.986,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:51:57.775,24.186,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:51:57.976,24.386,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:51:58.176,24.586,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:51:58.375,24.786,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:51:58.575,24.986,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:51:58.776,25.186,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:51:58.975,25.386,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:51:59.176,25.586,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:51:59.376,25.786,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:51:59.576,25.986,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:51:59.776,26.186,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:51:59.976,26.386,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:52:00.176,26.586,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:52:00.376,26.786,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:52:00.575,26.986,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:52:00.776,27.186,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:52:00.976,27.386,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:52:01.175,27.586,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:52:01.376,27.786,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:52:01.576,27.986,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:52:01.776,28.186,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:52:01.976,28.386,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:52:02.175,28.586,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:52:02.376,28.786,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:52:02.576,28.986,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:52:02.776,29.186,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:52:02.976,29.386,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:52:03.176,29.586,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:52:03.376,29.786,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:52:03.576,29.986,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:52:03.776,30.186,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:52:03.975,30.386,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:52:04.176,30.586,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:52:04.376,30.786,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:52:04.576,30.986,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:52:04.775,31.186,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:52:04.976,31.386,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:52:05.176,31.586,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:52:05.376,31.786,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:52:05.575,31.986,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:52:05.747,32.158,tx,stats a
-2026-12-16T13:52:05.752,32.163,rx,ok stats a
-2026-12-16T13:52:05.758,32.168,rx,"tasks: cpu % of one core over the last 5.0 s, stack in bytes"
-2026-12-16T13:52:05.761,32.171,rx,task          core prio   cpu%  stack free/size
-2026-12-16T13:52:05.763,32.174,rx,wifi             0   23    0.0   4876
-2026-12-16T13:52:05.769,32.179,rx,esp_timer        0   22    0.0   3632
-2026-12-16T13:52:05.771,32.182,rx,sys_evt          0   20    0.0   2260
-2026-12-16T13:52:05.774,32.185,rx,radio            0    7    0.0   3384/4096
-2026-12-16T13:52:05.777,32.188,rx,host             0    3    0.1   3036/4096
-2026-12-16T13:52:05.783,32.193,rx,ipc0             0    1    0.0    412
-2026-12-16T13:52:05.785,32.196,rx,stats            0    1    0.0   2976/4096
-2026-12-16T13:52:05.788,32.199,rx,IDLE0            0    0   99.7    984
-2026-12-16T13:52:05.791,32.202,rx,ipc1             1   24    0.0    532
-2026-12-16T13:52:05.796,32.207,rx,capture          1   10    0.3   3504/4096
-2026-12-16T13:52:05.799,32.210,rx,playback         1   10    0.1   3496/4096
-2026-12-16T13:52:05.802,32.213,rx,control          1    5    0.3   2560/3072
-2026-12-16T13:52:05.807,32.218,rx,stress           1    2    0.0   1608/2048
-2026-12-16T13:52:05.810,32.221,rx,IDLE1            1    0   99.2   1092
-2026-12-16T13:52:05.813,32.224,rx,tcpip            -   18    0.0   2716
-2026-12-16T13:52:05.816,32.227,rx,Tmr Svc          -    1    0.0   1600
-2026-12-16T13:52:05.827,32.238,rx,timing capture last 5.0 s: n=250 period 20000-20000us work_max=54us | since boot: n=3751 period 18387-21613us work_max=89us
-2026-12-16T13:52:05.838,32.249,rx,timing playback last 5.0 s: n=250 period 20000-20000us work_max=7us | since boot: n=3751 period 18387-21613us work_max=34us
-2026-12-16T13:52:05.838,32.249,rx,end
-2026-12-16T13:52:05.847,32.257,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:52:05.976,32.386,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:52:06.176,32.586,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:52:06.376,32.786,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:52:06.576,32.986,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:52:06.776,33.186,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:52:06.976,33.386,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:52:07.176,33.586,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:52:07.376,33.786,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:52:07.576,33.986,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
-2026-12-16T13:52:07.776,34.186,rx,st link=down floor=IDLE | A state=IDLE vol=6 mute=off level=0 rx=0 lost=0 under=0 over=0 busy=0 | B none
+2026-12-16T21:36:27.320,0.003,info,connected
+2026-12-16T21:36:27.540,0.223,rx,st link=up floor=IDLE | A state=IDLE vol=6 mute=off level=416 rx=0 lost=0 under=0 over=0 busy=0 | B state=IDLE vol=6 mute=off level=192 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:27.753,0.435,rx,st link=up floor=IDLE | A state=IDLE vol=6 mute=off level=304 rx=0 lost=0 under=0 over=0 busy=0 | B state=IDLE vol=6 mute=off level=128 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:27.913,0.595,rx,st link=up floor=IDLE | A state=IDLE vol=6 mute=off level=480 rx=0 lost=0 under=0 over=0 busy=0 | B state=IDLE vol=6 mute=off level=272 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:28.126,0.809,rx,st link=up floor=IDLE | A state=IDLE vol=6 mute=off level=656 rx=0 lost=0 under=0 over=0 busy=0 | B state=IDLE vol=6 mute=off level=224 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:28.338,1.020,rx,st link=up floor=IDLE | A state=IDLE vol=6 mute=off level=592 rx=0 lost=0 under=0 over=0 busy=0 | B state=IDLE vol=6 mute=off level=304 rx=0 lost=0 under=0 over=0 busy=0 age=182
+2026-12-16T21:36:28.552,1.234,rx,st link=up floor=IDLE | A state=IDLE vol=6 mute=off level=688 rx=0 lost=0 under=0 over=0 busy=0 | B state=IDLE vol=6 mute=off level=448 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:28.760,1.443,rx,st link=up floor=IDLE | A state=IDLE vol=6 mute=off level=480 rx=0 lost=0 under=0 over=0 busy=0 | B state=IDLE vol=6 mute=off level=368 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:28.913,1.596,rx,st link=up floor=IDLE | A state=IDLE vol=6 mute=off level=640 rx=0 lost=0 under=0 over=0 busy=0 | B state=IDLE vol=6 mute=off level=288 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:29.126,1.809,rx,st link=up floor=IDLE | A state=IDLE vol=6 mute=off level=544 rx=0 lost=0 under=0 over=0 busy=0 | B state=IDLE vol=6 mute=off level=144 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:29.342,2.025,rx,st link=up floor=IDLE | A state=IDLE vol=6 mute=off level=560 rx=0 lost=0 under=0 over=0 busy=0 | B state=IDLE vol=6 mute=off level=272 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:29.553,2.236,rx,st link=up floor=IDLE | A state=IDLE vol=6 mute=off level=704 rx=0 lost=0 under=0 over=0 busy=0 | B state=IDLE vol=6 mute=off level=304 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:29.763,2.445,rx,st link=up floor=IDLE | A state=IDLE vol=6 mute=off level=656 rx=0 lost=0 under=0 over=0 busy=0 | B state=IDLE vol=6 mute=off level=336 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:29.920,2.602,rx,st link=up floor=IDLE | A state=IDLE vol=6 mute=off level=912 rx=0 lost=0 under=0 over=0 busy=0 | B state=IDLE vol=6 mute=off level=272 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:30.133,2.816,rx,st link=up floor=IDLE | A state=IDLE vol=6 mute=off level=816 rx=0 lost=0 under=0 over=0 busy=0 | B state=IDLE vol=6 mute=off level=336 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:30.350,3.032,rx,st link=up floor=IDLE | A state=IDLE vol=6 mute=off level=896 rx=0 lost=0 under=0 over=0 busy=0 | B state=IDLE vol=6 mute=off level=480 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:30.559,3.241,rx,st link=up floor=IDLE | A state=IDLE vol=6 mute=off level=448 rx=0 lost=0 under=0 over=0 busy=0 | B state=IDLE vol=6 mute=off level=512 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:30.719,3.402,rx,st link=up floor=IDLE | A state=IDLE vol=6 mute=off level=944 rx=0 lost=0 under=0 over=0 busy=0 | B state=IDLE vol=6 mute=off level=288 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:30.933,3.615,rx,st link=up floor=IDLE | A state=IDLE vol=6 mute=off level=544 rx=0 lost=0 under=0 over=0 busy=0 | B state=IDLE vol=6 mute=off level=336 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:31.144,3.827,rx,st link=up floor=IDLE | A state=IDLE vol=6 mute=off level=576 rx=0 lost=0 under=0 over=0 busy=0 | B state=IDLE vol=6 mute=off level=448 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:31.352,4.034,rx,st link=up floor=IDLE | A state=IDLE vol=6 mute=off level=384 rx=0 lost=0 under=0 over=0 busy=0 | B state=IDLE vol=6 mute=off level=432 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:31.562,4.245,rx,st link=up floor=IDLE | A state=IDLE vol=6 mute=off level=336 rx=0 lost=0 under=0 over=0 busy=0 | B state=IDLE vol=6 mute=off level=288 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:31.718,4.401,rx,st link=up floor=IDLE | A state=IDLE vol=6 mute=off level=896 rx=0 lost=0 under=0 over=0 busy=0 | B state=IDLE vol=6 mute=off level=384 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:31.931,4.613,rx,st link=up floor=B | A state=IDLE vol=6 mute=off level=544 rx=0 lost=0 under=0 over=0 busy=0 | B state=IDLE vol=6 mute=off level=464 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:32.142,4.825,rx,st link=up floor=B | A state=RX vol=6 mute=off level=1040 rx=9 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=464 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:32.355,5.038,rx,st link=up floor=B | A state=RX vol=6 mute=off level=688 rx=19 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=608 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:32.516,5.198,rx,st link=up floor=B | A state=RX vol=6 mute=off level=32767 rx=29 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=32767 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:32.729,5.412,rx,st link=up floor=B | A state=RX vol=6 mute=off level=32767 rx=39 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=32768 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:32.945,5.628,rx,st link=up floor=B | A state=RX vol=6 mute=off level=32767 rx=49 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=32768 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:33.157,5.839,rx,st link=up floor=B | A state=RX vol=6 mute=off level=32767 rx=59 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=32767 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:33.316,5.998,rx,st link=up floor=B | A state=RX vol=6 mute=off level=32767 rx=69 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=32767 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:33.532,6.215,rx,st link=up floor=B | A state=RX vol=6 mute=off level=32767 rx=79 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=32767 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:33.743,6.426,rx,st link=up floor=B | A state=RX vol=6 mute=off level=32767 rx=89 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=32768 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:33.951,6.633,rx,st link=up floor=B | A state=RX vol=6 mute=off level=32767 rx=99 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=32767 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:34.159,6.841,rx,st link=up floor=B | A state=RX vol=6 mute=off level=32767 rx=109 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=32768 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:34.313,6.995,rx,st link=up floor=B | A state=RX vol=6 mute=off level=32767 rx=119 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=32767 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:34.523,7.206,rx,st link=up floor=B | A state=RX vol=6 mute=off level=32767 rx=129 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=32768 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:34.736,7.418,rx,st link=up floor=B | A state=RX vol=6 mute=off level=32767 rx=139 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=32768 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:34.949,7.631,rx,st link=up floor=B | A state=RX vol=6 mute=off level=32767 rx=149 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=32767 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:35.163,7.845,rx,st link=up floor=B | A state=RX vol=6 mute=off level=32767 rx=159 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=32768 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:35.319,8.001,rx,st link=up floor=B | A state=RX vol=6 mute=off level=7600 rx=169 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=11840 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:35.319,8.001,tx,stats a
+2026-12-16T21:36:35.369,8.052,rx,ok stats a
+2026-12-16T21:36:35.369,8.052,rx,"tasks: cpu % of one core over the last 5.0 s, stack in bytes"
+2026-12-16T21:36:35.369,8.052,rx,task          core prio   cpu%  stack free/size
+2026-12-16T21:36:35.369,8.052,rx,btController     0   23    7.1   2068
+2026-12-16T21:36:35.369,8.052,rx,esp_timer        0   22    0.0   3468
+2026-12-16T21:36:35.370,8.052,rx,nimble_host      0   21    0.8   1852
+2026-12-16T21:36:35.370,8.052,rx,radio            0    7    0.0   3384/4096
+2026-12-16T21:36:35.370,8.052,rx,blelink          0    6    0.0   1612
+2026-12-16T21:36:35.370,8.052,rx,host             0    3    0.3   3124/4096
+2026-12-16T21:36:35.370,8.052,rx,ipc0             0    1    0.0    372
+2026-12-16T21:36:35.370,8.052,rx,stats            0    1    0.0   2904/4096
+2026-12-16T21:36:35.370,8.052,rx,IDLE0            0    0   91.4    984
+2026-12-16T21:36:35.421,8.104,rx,ipc1             1   24    0.0    540
+2026-12-16T21:36:35.421,8.104,rx,capture          1   10    1.8   2836/4096
+2026-12-16T21:36:35.421,8.104,rx,playback         1   10    0.6   3148/4096
+2026-12-16T21:36:35.421,8.104,rx,control          1    5    0.5   2408/3072
+2026-12-16T21:36:35.421,8.104,rx,stress           1    2    0.0   1520/2048
+2026-12-16T21:36:35.421,8.104,rx,IDLE1            1    0   96.9    976
+2026-12-16T21:36:35.421,8.104,rx,Tmr Svc          -    1    0.0   1608
+2026-12-16T21:36:35.421,8.104,rx,timing capture last 5.0 s: n=250 period 19956-20041us work_max=165us | since boot: n=2752 period 17654-21858us work_max=206us
+2026-12-16T21:36:35.421,8.104,rx,timing playback last 5.0 s: n=250 period 19999-21316us work_max=442us | since boot: n=2752 period 19986-22207us work_max=1161us
+2026-12-16T21:36:35.421,8.104,rx,end
+2026-12-16T21:36:35.523,8.206,rx,st link=up floor=B | A state=RX vol=6 mute=off level=9488 rx=179 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=24416 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:35.738,8.421,rx,st link=up floor=B | A state=RX vol=6 mute=off level=6080 rx=189 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=6320 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:35.953,8.636,rx,st link=up floor=B | A state=RX vol=6 mute=off level=2624 rx=199 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=6624 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:36.163,8.846,rx,st link=up floor=B | A state=RX vol=6 mute=off level=1520 rx=209 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=7728 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:36.324,9.006,rx,st link=up floor=B | A state=RX vol=6 mute=off level=2304 rx=219 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=1088 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:36.535,9.218,rx,st link=up floor=B | A state=RX vol=6 mute=off level=1312 rx=229 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=6560 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:36.746,9.428,rx,st link=up floor=B | A state=RX vol=6 mute=off level=2848 rx=239 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=2720 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:36.953,9.635,rx,st link=up floor=B | A state=RX vol=6 mute=off level=896 rx=249 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=3104 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:37.164,9.847,rx,st link=up floor=B | A state=RX vol=6 mute=off level=2288 rx=259 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=6336 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:37.322,10.005,rx,st link=up floor=B | A state=RX vol=6 mute=off level=2976 rx=269 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=1024 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:37.530,10.213,rx,st link=up floor=B | A state=RX vol=6 mute=off level=6160 rx=279 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=13600 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:37.748,10.430,rx,st link=up floor=B | A state=RX vol=6 mute=off level=1584 rx=289 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=3568 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:37.957,10.640,rx,st link=up floor=B | A state=RX vol=6 mute=off level=3520 rx=299 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=4672 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:38.113,10.795,rx,st link=up floor=B | A state=RX vol=6 mute=off level=1152 rx=309 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=2048 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:38.324,11.006,rx,st link=up floor=B | A state=RX vol=6 mute=off level=32767 rx=319 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=32767 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:38.324,11.007,tx,stress a on
+2026-12-16T21:36:38.375,11.058,rx,ok stress a=on
+2026-12-16T21:36:38.539,11.222,rx,st link=up floor=B | A state=RX vol=6 mute=off level=32767 rx=329 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=32768 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:38.748,11.430,rx,st link=up floor=B | A state=RX vol=6 mute=off level=32767 rx=339 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=32767 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:38.959,11.642,rx,st link=up floor=B | A state=RX vol=6 mute=off level=32767 rx=349 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=32767 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:39.118,11.801,rx,st link=up floor=B | A state=RX vol=6 mute=off level=32767 rx=359 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=32767 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:39.328,12.011,rx,st link=up floor=B | A state=RX vol=6 mute=off level=32767 rx=369 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=32768 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:39.545,12.228,rx,st link=up floor=B | A state=RX vol=6 mute=off level=32767 rx=379 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=32767 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:39.757,12.439,rx,st link=up floor=B | A state=RX vol=6 mute=off level=32767 rx=389 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=32767 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:39.915,12.598,rx,st link=up floor=B | A state=RX vol=6 mute=off level=32767 rx=399 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=32768 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:40.122,12.805,rx,st link=up floor=B | A state=RX vol=6 mute=off level=8960 rx=409 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=25904 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:40.326,13.008,rx,st link=up floor=B | A state=RX vol=6 mute=off level=18992 rx=419 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=31136 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:40.538,13.220,rx,st link=up floor=B | A state=RX vol=6 mute=off level=5424 rx=429 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=26800 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:40.750,13.433,rx,st link=up floor=B | A state=RX vol=6 mute=off level=7424 rx=439 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=32767 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:40.960,13.642,rx,st link=up floor=B | A state=RX vol=6 mute=off level=10480 rx=449 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=26992 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:41.120,13.803,rx,st link=up floor=B | A state=RX vol=6 mute=off level=32767 rx=459 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=32767 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:41.334,14.016,rx,st link=up floor=B | A state=RX vol=6 mute=off level=32767 rx=469 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=32768 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:41.543,14.226,rx,st link=up floor=B | A state=RX vol=6 mute=off level=32767 rx=479 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=32767 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:41.751,14.434,rx,st link=up floor=B | A state=RX vol=6 mute=off level=32767 rx=489 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=32767 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:41.963,14.646,rx,st link=up floor=B | A state=RX vol=6 mute=off level=5712 rx=499 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=10976 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:42.121,14.803,rx,st link=up floor=B | A state=RX vol=6 mute=off level=2688 rx=509 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=2304 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:42.331,15.014,rx,st link=up floor=B | A state=RX vol=6 mute=off level=6336 rx=519 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=3920 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:42.544,15.226,rx,st link=up floor=B | A state=RX vol=6 mute=off level=9520 rx=529 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=16640 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:42.758,15.441,rx,st link=up floor=B | A state=RX vol=6 mute=off level=5584 rx=539 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=19280 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:42.918,15.600,rx,st link=up floor=B | A state=RX vol=6 mute=off level=5504 rx=549 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=5856 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:43.129,15.812,rx,st link=up floor=B | A state=RX vol=6 mute=off level=1440 rx=559 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=7952 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:43.346,16.028,rx,st link=up floor=B | A state=RX vol=6 mute=off level=2576 rx=569 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=2976 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:43.554,16.237,rx,st link=up floor=B | A state=RX vol=6 mute=off level=2784 rx=579 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=2880 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:43.763,16.446,rx,st link=up floor=B | A state=RX vol=6 mute=off level=2448 rx=589 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=3344 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:43.920,16.602,rx,st link=up floor=B | A state=RX vol=6 mute=off level=6240 rx=599 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=3232 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:44.135,16.818,rx,st link=up floor=B | A state=RX vol=6 mute=off level=12272 rx=609 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=8432 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:44.349,17.032,rx,st link=up floor=B | A state=RX vol=6 mute=off level=11040 rx=619 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=23952 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:44.559,17.242,rx,st link=up floor=B | A state=RX vol=6 mute=off level=3088 rx=629 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=18272 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:44.720,17.402,rx,st link=up floor=B | A state=RX vol=6 mute=off level=7424 rx=639 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=5904 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:44.936,17.618,rx,st link=up floor=B | A state=RX vol=6 mute=off level=3056 rx=649 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=6896 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:45.148,17.830,rx,st link=up floor=B | A state=RX vol=6 mute=off level=4080 rx=659 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=10000 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:45.356,18.038,rx,st link=up floor=B | A state=RX vol=6 mute=off level=6960 rx=669 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=3152 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:45.513,18.196,rx,st link=up floor=B | A state=RX vol=6 mute=off level=8848 rx=679 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=7440 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:45.723,18.406,rx,st link=up floor=B | A state=RX vol=6 mute=off level=32767 rx=689 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=32767 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:45.938,18.620,rx,st link=up floor=B | A state=RX vol=6 mute=off level=32767 rx=699 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=32768 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:46.151,18.833,rx,st link=up floor=B | A state=RX vol=6 mute=off level=32767 rx=709 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=32768 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:46.358,19.041,rx,st link=up floor=B | A state=RX vol=6 mute=off level=32767 rx=719 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=32768 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:46.516,19.198,rx,st link=up floor=B | A state=RX vol=6 mute=off level=6368 rx=729 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=13648 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:46.733,19.416,rx,st link=up floor=B | A state=RX vol=6 mute=off level=8944 rx=739 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=25424 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:46.947,19.630,rx,st link=up floor=B | A state=RX vol=6 mute=off level=9712 rx=749 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=10912 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:47.154,19.837,rx,st link=up floor=B | A state=RX vol=6 mute=off level=19744 rx=759 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=32768 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:47.365,20.047,rx,st link=up floor=B | A state=RX vol=6 mute=off level=11520 rx=769 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=9616 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:47.526,20.208,rx,st link=up floor=B | A state=RX vol=6 mute=off level=3152 rx=779 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=4640 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:47.742,20.424,rx,st link=up floor=B | A state=RX vol=6 mute=off level=1856 rx=789 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=1776 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:47.952,20.635,rx,st link=up floor=B | A state=RX vol=6 mute=off level=4912 rx=799 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=30640 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:48.161,20.843,rx,st link=up floor=B | A state=RX vol=6 mute=off level=4112 rx=809 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=5600 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:48.317,21.000,rx,st link=up floor=B | A state=RX vol=6 mute=off level=3360 rx=819 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=3760 rx=0 lost=0 under=0 over=0 busy=0 age=182
+2026-12-16T21:36:48.534,21.216,rx,st link=up floor=B | A state=RX vol=6 mute=off level=688 rx=829 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=1456 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:48.750,21.433,rx,st link=up floor=B | A state=RX vol=6 mute=off level=1360 rx=839 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=5968 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:48.963,21.645,rx,st link=up floor=B | A state=RX vol=6 mute=off level=3264 rx=849 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=6896 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:49.120,21.803,rx,st link=up floor=B | A state=RX vol=6 mute=off level=28944 rx=859 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=29520 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:49.340,22.022,rx,st link=up floor=B | A state=RX vol=6 mute=off level=3216 rx=869 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=7888 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:49.551,22.233,rx,st link=up floor=B | A state=RX vol=6 mute=off level=32767 rx=879 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=30976 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:49.755,22.438,rx,st link=up floor=B | A state=RX vol=6 mute=off level=32767 rx=889 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=32768 rx=0 lost=0 under=0 over=0 busy=0 age=160
+2026-12-16T21:36:49.963,22.646,rx,st link=up floor=B | A state=RX vol=6 mute=off level=32767 rx=899 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=25408 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:50.121,22.804,rx,st link=up floor=B | A state=RX vol=6 mute=off level=10832 rx=909 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=21776 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:50.333,23.016,rx,st link=up floor=B | A state=RX vol=6 mute=off level=8000 rx=919 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=5232 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:50.334,23.016,tx,stats a
+2026-12-16T21:36:50.384,23.066,rx,ok stats a
+2026-12-16T21:36:50.384,23.066,rx,"tasks: cpu % of one core over the last 5.0 s, stack in bytes"
+2026-12-16T21:36:50.384,23.066,rx,task          core prio   cpu%  stack free/size
+2026-12-16T21:36:50.384,23.066,rx,btController     0   23    9.7   2068
+2026-12-16T21:36:50.384,23.066,rx,esp_timer        0   22    0.0   3468
+2026-12-16T21:36:50.384,23.067,rx,nimble_host      0   21    2.2   1852
+2026-12-16T21:36:50.384,23.067,rx,radio            0    7    0.2   3384/4096
+2026-12-16T21:36:50.384,23.067,rx,blelink          0    6    0.0   1612
+2026-12-16T21:36:50.384,23.067,rx,host             0    3    0.3   2932/4096
+2026-12-16T21:36:50.384,23.067,rx,ipc0             0    1    0.0    372
+2026-12-16T21:36:50.384,23.067,rx,stats            0    1    0.0   2904/4096
+2026-12-16T21:36:50.384,23.067,rx,IDLE0            0    0   87.2    984
+2026-12-16T21:36:50.384,23.067,rx,ipc1             1   24    0.0    540
+2026-12-16T21:36:50.435,23.118,rx,capture          1   10    1.7   2836/4096
+2026-12-16T21:36:50.436,23.118,rx,playback         1   10    1.7   3148/4096
+2026-12-16T21:36:50.436,23.118,rx,control          1    5    0.5   2408/3072
+2026-12-16T21:36:50.436,23.118,rx,stress           1    2   90.9   1520/2048
+2026-12-16T21:36:50.436,23.118,rx,IDLE1            1    0    4.9    976
+2026-12-16T21:36:50.436,23.118,rx,Tmr Svc          -    1    0.0   1608
+2026-12-16T21:36:50.436,23.118,rx,timing capture last 5.0 s: n=250 period 19995-20004us work_max=163us | since boot: n=3502 period 17654-21858us work_max=206us
+2026-12-16T21:36:50.436,23.118,rx,timing playback last 5.0 s: n=251 period 19999-21284us work_max=328us | since boot: n=3503 period 19979-22207us work_max=1161us
+2026-12-16T21:36:50.436,23.118,rx,end
+2026-12-16T21:36:50.545,23.227,rx,st link=up floor=B | A state=RX vol=6 mute=off level=1696 rx=929 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=3184 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:50.755,23.437,rx,st link=up floor=B | A state=RX vol=6 mute=off level=512 rx=939 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=976 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:50.966,23.648,rx,st link=up floor=B | A state=RX vol=6 mute=off level=1264 rx=949 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=2672 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:51.125,23.808,rx,st link=up floor=B | A state=RX vol=6 mute=off level=2560 rx=959 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=2544 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:51.342,24.024,rx,st link=up floor=B | A state=RX vol=6 mute=off level=8016 rx=969 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=8720 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:51.550,24.232,rx,st link=up floor=B | A state=RX vol=6 mute=off level=4656 rx=979 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=8128 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:51.757,24.440,rx,st link=up floor=B | A state=RX vol=6 mute=off level=2592 rx=989 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=3744 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:51.915,24.598,rx,st link=up floor=B | A state=RX vol=6 mute=off level=32767 rx=999 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=32768 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:52.125,24.808,rx,st link=up floor=B | A state=RX vol=6 mute=off level=13232 rx=1010 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=32767 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:52.339,25.022,rx,st link=up floor=B | A state=RX vol=6 mute=off level=6560 rx=1019 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=32767 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:52.339,25.022,tx,stress a off
+2026-12-16T21:36:52.394,25.077,rx,ok stress a=off
+2026-12-16T21:36:52.552,25.234,rx,st link=up floor=B | A state=RX vol=6 mute=off level=32528 rx=1029 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=32767 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:52.758,25.441,rx,st link=up floor=B | A state=RX vol=6 mute=off level=14688 rx=1039 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=32767 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:52.918,25.601,rx,st link=up floor=B | A state=RX vol=6 mute=off level=24592 rx=1049 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=32767 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:53.131,25.813,rx,st link=up floor=B | A state=RX vol=6 mute=off level=10992 rx=1059 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=32767 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:53.347,26.029,rx,st link=up floor=B | A state=RX vol=6 mute=off level=10048 rx=1069 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=32768 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:53.558,26.241,rx,st link=up floor=B | A state=RX vol=6 mute=off level=32767 rx=1079 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=32768 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:53.718,26.400,rx,st link=up floor=B | A state=RX vol=6 mute=off level=32767 rx=1089 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=32768 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:53.938,26.620,rx,st link=up floor=B | A state=RX vol=6 mute=off level=28208 rx=1099 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=32767 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:54.147,26.830,rx,st link=up floor=B | A state=RX vol=6 mute=off level=32767 rx=1109 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=32767 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:54.361,27.044,rx,st link=up floor=B | A state=RX vol=6 mute=off level=31760 rx=1119 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=32767 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:54.519,27.201,rx,st link=up floor=B | A state=RX vol=6 mute=off level=17184 rx=1129 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=32767 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:54.739,27.421,rx,st link=up floor=B | A state=RX vol=6 mute=off level=4928 rx=1139 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=5408 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:54.951,27.633,rx,st link=up floor=B | A state=RX vol=6 mute=off level=3232 rx=1149 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=2544 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:55.164,27.847,rx,st link=up floor=B | A state=RX vol=6 mute=off level=3216 rx=1159 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=1600 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:55.323,28.006,rx,st link=up floor=B | A state=RX vol=6 mute=off level=2992 rx=1169 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=1920 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:55.538,28.220,rx,st link=up floor=B | A state=RX vol=6 mute=off level=11168 rx=1179 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=8624 rx=0 lost=0 under=0 over=0 busy=0 age=160
+2026-12-16T21:36:55.749,28.432,rx,st link=up floor=B | A state=RX vol=6 mute=off level=20336 rx=1189 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=32767 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:55.960,28.642,rx,st link=up floor=B | A state=RX vol=6 mute=off level=15568 rx=1199 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=13216 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:56.115,28.797,rx,st link=up floor=B | A state=RX vol=6 mute=off level=17504 rx=1209 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=32767 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:56.328,29.011,rx,st link=up floor=B | A state=RX vol=6 mute=off level=7984 rx=1219 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=28672 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:56.539,29.222,rx,st link=up floor=B | A state=RX vol=6 mute=off level=11984 rx=1229 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=9840 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:56.752,29.434,rx,st link=up floor=B | A state=RX vol=6 mute=off level=20064 rx=1239 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=32767 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:56.964,29.646,rx,st link=up floor=B | A state=RX vol=6 mute=off level=28800 rx=1249 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=32767 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:57.116,29.798,rx,st link=up floor=B | A state=RX vol=6 mute=off level=17280 rx=1259 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=26560 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:57.329,30.011,rx,st link=up floor=B | A state=RX vol=6 mute=off level=12960 rx=1269 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=24256 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:57.538,30.220,rx,st link=up floor=B | A state=RX vol=6 mute=off level=11776 rx=1279 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=26880 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:57.751,30.433,rx,st link=up floor=B | A state=RX vol=6 mute=off level=12368 rx=1289 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=22976 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:57.963,30.645,rx,st link=up floor=B | A state=RX vol=6 mute=off level=28560 rx=1299 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=21920 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:58.118,30.801,rx,st link=up floor=B | A state=RX vol=6 mute=off level=29232 rx=1309 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=32767 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:58.334,31.016,rx,st link=up floor=B | A state=RX vol=6 mute=off level=32767 rx=1319 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=19616 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:58.545,31.227,rx,st link=up floor=B | A state=RX vol=6 mute=off level=16608 rx=1329 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=32767 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:58.759,31.442,rx,st link=up floor=B | A state=RX vol=6 mute=off level=8640 rx=1339 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=4112 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:58.915,31.598,rx,st link=up floor=B | A state=RX vol=6 mute=off level=10352 rx=1349 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=9264 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:59.123,31.805,rx,st link=up floor=B | A state=RX vol=6 mute=off level=7104 rx=1359 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=9456 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:59.336,32.018,rx,st link=up floor=B | A state=RX vol=6 mute=off level=6560 rx=1369 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=7472 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:59.550,32.232,rx,st link=up floor=B | A state=RX vol=6 mute=off level=8016 rx=1379 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=7856 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:59.761,32.443,rx,st link=up floor=B | A state=RX vol=6 mute=off level=4400 rx=1389 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=3872 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:36:59.916,32.598,rx,st link=up floor=B | A state=RX vol=6 mute=off level=4912 rx=1399 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=9728 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:37:00.132,32.815,rx,st link=up floor=B | A state=RX vol=6 mute=off level=9456 rx=1409 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=25472 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:37:00.346,33.028,rx,st link=up floor=B | A state=RX vol=6 mute=off level=8096 rx=1419 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=24528 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:37:00.559,33.241,rx,st link=up floor=B | A state=RX vol=6 mute=off level=20688 rx=1429 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=27472 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:37:00.718,33.401,rx,st link=up floor=B | A state=RX vol=6 mute=off level=6688 rx=1439 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=32767 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:37:00.931,33.614,rx,st link=up floor=B | A state=RX vol=6 mute=off level=32767 rx=1449 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=11248 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:37:01.141,33.823,rx,st link=up floor=B | A state=RX vol=6 mute=off level=32767 rx=1459 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=32767 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:37:01.356,34.038,rx,st link=up floor=B | A state=RX vol=6 mute=off level=32767 rx=1469 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=32768 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:37:01.563,34.245,rx,st link=up floor=B | A state=RX vol=6 mute=off level=32767 rx=1479 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=32768 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:37:01.719,34.402,rx,st link=up floor=B | A state=RX vol=6 mute=off level=7152 rx=1489 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=32767 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:37:01.937,34.619,rx,st link=up floor=B | A state=RX vol=6 mute=off level=16096 rx=1499 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=18656 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:37:02.152,34.835,rx,st link=up floor=B | A state=RX vol=6 mute=off level=26160 rx=1509 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=32767 rx=0 lost=0 under=0 over=0 busy=0 age=160
+2026-12-16T21:37:02.364,35.046,rx,st link=up floor=B | A state=RX vol=6 mute=off level=6160 rx=1519 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=11440 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:37:02.518,35.200,rx,st link=up floor=B | A state=RX vol=6 mute=off level=10496 rx=1529 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=22816 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:37:02.738,35.420,rx,st link=up floor=B | A state=RX vol=6 mute=off level=4448 rx=1539 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=15824 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:37:02.950,35.633,rx,st link=up floor=B | A state=RX vol=6 mute=off level=4016 rx=1549 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=928 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:37:03.164,35.847,rx,st link=up floor=B | A state=RX vol=6 mute=off level=960 rx=1559 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=5040 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:37:03.325,36.007,rx,st link=up floor=B | A state=RX vol=6 mute=off level=1552 rx=1569 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=1712 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:37:03.541,36.224,rx,st link=up floor=B | A state=RX vol=6 mute=off level=9344 rx=1579 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=608 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:37:03.751,36.433,rx,st link=up floor=B | A state=RX vol=6 mute=off level=10688 rx=1589 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=32767 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:37:03.963,36.645,rx,st link=up floor=B | A state=RX vol=6 mute=off level=18816 rx=1599 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=9792 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:37:04.119,36.802,rx,st link=up floor=B | A state=RX vol=6 mute=off level=5616 rx=1609 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=26800 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:37:04.334,37.016,rx,st link=up floor=B | A state=RX vol=6 mute=off level=4624 rx=1619 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=9600 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:37:04.334,37.017,tx,stats a
+2026-12-16T21:37:04.384,37.067,rx,ok stats a
+2026-12-16T21:37:04.384,37.067,rx,"tasks: cpu % of one core over the last 5.0 s, stack in bytes"
+2026-12-16T21:37:04.384,37.067,rx,task          core prio   cpu%  stack free/size
+2026-12-16T21:37:04.384,37.067,rx,btController     0   23    9.4   2068
+2026-12-16T21:37:04.384,37.067,rx,esp_timer        0   22    0.0   3468
+2026-12-16T21:37:04.384,37.067,rx,nimble_host      0   21    2.2   1852
+2026-12-16T21:37:04.384,37.067,rx,radio            0    7    0.2   3384/4096
+2026-12-16T21:37:04.384,37.067,rx,blelink          0    6    0.0   1612
+2026-12-16T21:37:04.385,37.067,rx,host             0    3    0.3   2900/4096
+2026-12-16T21:37:04.385,37.067,rx,ipc0             0    1    0.0    372
+2026-12-16T21:37:04.385,37.067,rx,stats            0    1    0.0   2904/4096
+2026-12-16T21:37:04.385,37.067,rx,IDLE0            0    0   87.5    984
+2026-12-16T21:37:04.385,37.067,rx,ipc1             1   24    0.0    540
+2026-12-16T21:37:04.436,37.119,rx,capture          1   10    1.7   2836/4096
+2026-12-16T21:37:04.437,37.119,rx,playback         1   10    1.7   3148/4096
+2026-12-16T21:37:04.437,37.119,rx,control          1    5    0.4   2408/3072
+2026-12-16T21:37:04.437,37.119,rx,stress           1    2    0.0   1520/2048
+2026-12-16T21:37:04.437,37.119,rx,IDLE1            1    0   95.9    976
+2026-12-16T21:37:04.437,37.119,rx,Tmr Svc          -    1    0.0   1608
+2026-12-16T21:37:04.437,37.119,rx,timing capture last 5.0 s: n=250 period 19999-20001us work_max=159us | since boot: n=4253 period 17654-21858us work_max=206us
+2026-12-16T21:37:04.437,37.119,rx,timing playback last 5.0 s: n=250 period 19990-21448us work_max=333us | since boot: n=4253 period 19979-22207us work_max=1161us
+2026-12-16T21:37:04.437,37.119,rx,end
+2026-12-16T21:37:04.543,37.226,rx,st link=up floor=B | A state=RX vol=6 mute=off level=3488 rx=1629 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=8832 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:37:04.756,37.439,rx,st link=up floor=B | A state=RX vol=6 mute=off level=1648 rx=1639 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=4880 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:37:04.918,37.600,rx,st link=up floor=B | A state=RX vol=6 mute=off level=2736 rx=1649 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=3072 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:37:05.125,37.808,rx,st link=up floor=B | A state=RX vol=6 mute=off level=2720 rx=1659 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=3216 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:37:05.338,38.020,rx,st link=up floor=B | A state=RX vol=6 mute=off level=32767 rx=1669 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=3664 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:37:05.550,38.232,rx,st link=up floor=B | A state=RX vol=6 mute=off level=32767 rx=1679 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=32768 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:37:05.754,38.436,rx,st link=up floor=B | A state=RX vol=6 mute=off level=14752 rx=1689 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=32768 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:37:05.962,38.644,rx,st link=up floor=B | A state=RX vol=6 mute=off level=7024 rx=1699 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=6912 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:37:06.118,38.800,rx,st link=up floor=B | A state=RX vol=6 mute=off level=3600 rx=1709 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=8032 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:37:06.327,39.009,rx,st link=up floor=B | A state=RX vol=6 mute=off level=5696 rx=1719 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=21696 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:37:06.545,39.227,rx,st link=up floor=B | A state=RX vol=6 mute=off level=16144 rx=1729 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=32768 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:37:06.758,39.441,rx,st link=up floor=B | A state=RX vol=6 mute=off level=16032 rx=1739 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=32768 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:37:06.918,39.600,rx,st link=up floor=B | A state=RX vol=6 mute=off level=32767 rx=1749 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=32767 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:37:07.131,39.813,rx,st link=up floor=B | A state=RX vol=6 mute=off level=9664 rx=1759 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=32767 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:37:07.348,40.031,rx,st link=up floor=B | A state=RX vol=6 mute=off level=10944 rx=1769 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=4512 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:37:07.559,40.242,rx,st link=up floor=B | A state=RX vol=6 mute=off level=28096 rx=1779 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=10224 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:37:07.715,40.398,rx,st link=up floor=B | A state=RX vol=6 mute=off level=32767 rx=1789 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=32767 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:37:07.928,40.611,rx,st link=up floor=B | A state=RX vol=6 mute=off level=32767 rx=1799 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=32768 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:37:08.137,40.820,rx,st link=up floor=B | A state=RX vol=6 mute=off level=32767 rx=1809 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=32767 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:37:08.350,41.033,rx,st link=up floor=B | A state=RX vol=6 mute=off level=15488 rx=1819 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=32768 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:37:08.562,41.244,rx,st link=up floor=B | A state=RX vol=6 mute=off level=4384 rx=1829 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=32352 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:37:08.723,41.406,rx,st link=up floor=B | A state=RX vol=6 mute=off level=2256 rx=1839 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=13856 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:37:08.940,41.622,rx,st link=up floor=B | A state=RX vol=6 mute=off level=11424 rx=1849 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=1520 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:37:09.150,41.832,rx,st link=up floor=B | A state=RX vol=6 mute=off level=6880 rx=1859 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=28608 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:37:09.361,42.043,rx,st link=up floor=B | A state=RX vol=6 mute=off level=12848 rx=1869 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=12736 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:37:09.513,42.195,rx,st link=up floor=B | A state=RX vol=6 mute=off level=28048 rx=1879 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=26272 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:37:09.727,42.409,rx,st link=up floor=B | A state=RX vol=6 mute=off level=6112 rx=1890 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=15088 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:37:09.938,42.620,rx,st link=up floor=B | A state=RX vol=6 mute=off level=4464 rx=1899 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=7824 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:37:10.150,42.832,rx,st link=up floor=B | A state=RX vol=6 mute=off level=11696 rx=1910 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=11408 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:37:10.363,43.045,rx,st link=up floor=B | A state=RX vol=6 mute=off level=6816 rx=1920 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=25504 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:37:10.524,43.206,rx,st link=up floor=B | A state=RX vol=6 mute=off level=4736 rx=1930 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=14608 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:37:10.735,43.418,rx,st link=up floor=B | A state=RX vol=6 mute=off level=6368 rx=1940 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=7904 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:37:10.952,43.635,rx,st link=up floor=B | A state=RX vol=6 mute=off level=24416 rx=1950 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=9888 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:37:11.164,43.847,rx,st link=up floor=B | A state=RX vol=6 mute=off level=12976 rx=1960 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=15888 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:37:11.324,44.007,rx,st link=up floor=B | A state=RX vol=6 mute=off level=7504 rx=1970 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=13072 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:37:11.537,44.219,rx,st link=up floor=B | A state=RX vol=6 mute=off level=8576 rx=1980 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=3376 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:37:11.750,44.433,rx,st link=up floor=B | A state=RX vol=6 mute=off level=11632 rx=1990 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=7312 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:37:11.962,44.645,rx,st link=up floor=B | A state=RX vol=6 mute=off level=13568 rx=2000 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=25184 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:37:12.121,44.803,rx,st link=up floor=B | A state=RX vol=6 mute=off level=1664 rx=2010 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=21328 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:37:12.336,45.019,rx,st link=up floor=B | A state=RX vol=6 mute=off level=6768 rx=2020 lost=0 under=0 over=0 busy=0 | B state=TX vol=6 mute=off level=2128 rx=0 lost=0 under=0 over=0 busy=0 age=180
+2026-12-16T21:37:12.336,45.019,info,end

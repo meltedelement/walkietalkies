@@ -21,8 +21,6 @@ QueueHandle_t g_status_queue;
 QueueHandle_t g_ctrl_tx_queue;
 QueueHandle_t g_ctrl_rx_queue;
 
-TaskHandle_t g_capture_task;
-TaskHandle_t g_playback_task;
 TaskHandle_t g_control_task;
 
 void app_main(void)
@@ -42,8 +40,8 @@ void app_main(void)
     ble_link_init();   /* after radio_init(): received audio goes into its queue */
 
     /* Core 1: hard 20 ms deadlines */
-    xTaskCreatePinnedToCore(capture_task,  "capture",  STACK_CAPTURE,  NULL, PRIO_CAPTURE,  &g_capture_task,  CORE_AUDIO);
-    xTaskCreatePinnedToCore(playback_task, "playback", STACK_PLAYBACK, NULL, PRIO_PLAYBACK, &g_playback_task, CORE_AUDIO);
+    xTaskCreatePinnedToCore(capture_task,  "capture",  STACK_CAPTURE,  NULL, PRIO_CAPTURE,  NULL,             CORE_AUDIO);
+    xTaskCreatePinnedToCore(playback_task, "playback", STACK_PLAYBACK, NULL, PRIO_PLAYBACK, NULL,             CORE_AUDIO);
     xTaskCreatePinnedToCore(control_task,  "control",  STACK_CONTROL,  NULL, PRIO_CONTROL,  &g_control_task,  CORE_AUDIO);
 
     /* Core 0: everything that can stall */
