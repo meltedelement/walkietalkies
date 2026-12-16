@@ -1,22 +1,17 @@
 Firmware size (ESP-IDF 6.1.0, release build)
-Captured 2026-12-16 21:19 from branch host-protocol at commit a331ee0 (same as main):
-real mic (ADC DMA) and speaker (DAC timer ISR), audio and control over BLE (NimBLE), no Wi-Fi.
+Measured 2026-12-16 from main at commit c7bee88.
 
-== Build summary (pio run) ==
-Board A (env firebeetle32):
-RAM:   [=         ]   7.4% (used 39280 bytes from 532480 bytes)
-Flash: [===       ]  32.7% (used 502821 bytes from 1536000 bytes)
-Board B (env firebeetle32_b, -DBOARD_IS_B):
-RAM:   [=         ]   7.4% (used 39344 bytes from 532480 bytes)
-Flash: [===       ]  32.8% (used 503881 bytes from 1536000 bytes)
-  RAM  = static data + bss out of 520 KB internal SRAM (heap and task stacks not included)
-  Flash = app image out of the 1.5 MB factory app partition (partitions_singleapp_large.csv)
+                     RAM (bytes)      Flash (bytes)
+Board A with MQTT    66052  (12.4%)   1181101 (76.9%)
+Board A without      39280  ( 7.4%)    502945 (32.7%)
+Board B              39336  ( 7.4%)    504005 (32.8%)
 
-== Sections, board A (pio run -t size) ==
-   text	   data	    bss	    dec	    hex	filename
- 411185	  91948	  18449	 521582	  7f56e	.pio/build/firebeetle32/firmware.elf
-  Raw ELF section totals. On the ESP32 some of these sections live in IRAM or flash,
-  so they do not add up to the RAM figure above; use the build summary for the slide.
+RAM   = static data and bss, of 532480 bytes. Heap and task stacks not included.
+Flash = app image, of the 1536000 byte app partition (partitions_singleapp_large.csv).
+MQTT is built only into board A, and only with include/mqtt_secrets.h.
 
-History: 75.3% of 1 MB with stub audio and ESP-NOW (Wi-Fi); 96.0% with Wi-Fi
-and BLE together; 32.7% of 1.5 MB once audio moved to BLE and Wi-Fi was removed.
+Sections (size):
+                        text      data     bss
+Board A with MQTT    1023059    179024   41113
+Board A without       411293     91964   18449
+Board B               412305     92012   18409

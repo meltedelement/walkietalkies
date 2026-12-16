@@ -1,56 +1,56 @@
 # Architecture
 
-Export the task/queue diagram as `architecture.png` in this folder.
-
 ## One board
 
 ```
-                 core 1 (hard 20 ms deadlines)                core 0 (comms, can stall)
+core 1: audio and control                    core 0: communications
 
- mic ──ADC──▶ [capture p10] ──TX queue(8)────────────▶ [BLE p7] ════════▶ other board
- speaker ◀── timer ISR 16 kHz ◀── [playback p10] ◀─RX queue(8)── [BLE p7] ◀════════ other board
-                (one sample per tick, notifies once per 20 ms block)
+mic --ADC DMA--> [capture 10] --TX queue--> [radio 7] --BLE--> other board
+speaker <--timer ISR-- [playback 10] <--RX queue-- [radio 7] <--BLE-- other board
 
- PTT ──GPIO ISR──▶ [control p5] ◀──command queue(8)── [host p3] ◀── laptop (USB, board A only)
-                   [control p5] ──status queue(1)───▶ [host p3] ──▶ laptop, 5 lines/s
-                        │                              [stats p1] every 5 s: CPU %, stacks, timing
-                        └─ floor messages and relayed commands/counters ═BLE═ other board
- [stress p2] (test only, core 1): busy 95 ms of every 100 ms when "stress a on"
+PTT --GPIO ISR--> [control 5] <--command queue-- [host 3] <-- laptop
+                  [control 5] --status queue---> [host 3] --> laptop
+                  [control 5] <--control queues--> [blelink 6] <--BLE--> other board
+
+                                             [stats 1]  task and timing report, every 5 s
+[stress 2]  test load                        [mqtt 1]   status queue -> Wi-Fi -> broker
 ```
+
+The number after each task is its priority.
 
 ## Two boards and the laptop
 
 ```
- laptop ──USB serial──▶ board A ══BLE══ board B
-   commands name a board:   vol a 5   → A applies it
-                            vol b 5   → A's control task relays it to B
-   one status line for both: st link=up floor=A | A ... | B ... age=180
+laptop --USB serial-- board A --BLE-- board B
+                        |
+                        +--Wi-Fi-- MQTT broker (optional)
 ```
 
-- **Board A** is the BLE central and the floor referee (who may talk; see
-  `talk-arbitration.md`). **Board B** is the peripheral.
-- The laptop only ever talks to A, so one cable shows and controls both
-  boards, and the USB link takes nothing from the Bluetooth link.
-- Audio never goes over USB: the host link carries text lines only
-  (`protocol.md`).
+- Board A is the BLE central and decides who may talk (`talk-arbitration.md`).
+  Board B is the peripheral.
+- The laptop connects to A only. A passes commands for B over BLE, and B sends
+  its counters back to A.
+- USB carries text lines only, no audio (`protocol.md`).
+- MQTT runs on board A, and only when built with `mqtt_secrets.h` (`mqtt.md`).
 
-## Why it is split this way
+## Design decisions
 
 | Decision | Reason |
 | --- | --- |
-| Audio and control on core 1, comms on core 0 | The Bluetooth stack and USB can stall for milliseconds; the 20 ms audio deadlines cannot. ESP-IDF runs the Bluetooth stack on core 0 by default |
-| Capture and playback at priority 10 | Nothing else may delay a 20 ms block. Shown with the stress test: a priority-2 task using 94% of core 1 leaves their period at exactly 20 ms |
-| BLE 7, control 5, host 3, stats 1 | Ordered by how much a delay hurts: lost audio packets, then late button response, then a late status line, then a late report |
-| ISRs only notify | The PTT ISR and the speaker ISR do the minimum and wake a task with a `FromISR` call; debouncing, state changes and decoding happen in tasks |
-| Speaker by timer ISR, not DAC DMA | On the ESP32 the continuous ADC and continuous DAC both need the I2S0 peripheral, so the mic gets DMA and the speaker is driven by a 16 kHz timer writing the DAC directly |
-| Status queue of length 1 with `xQueueOverwrite` | The host only ever wants the latest status; the control task never blocks on a slow host |
-| Host writes never wait | A pulled cable or full buffer drops a status line instead of stalling the host task; only the requested `stats` report waits, for a bounded time |
+| Audio and control on core 1, communications on core 0 | Audio has a 20 ms deadline. Bluetooth, Wi-Fi and USB can stall |
+| Capture and playback at priority 10 | A late block can be heard |
+| Radio 7, BLE link 6, control 5, host 3, stats and MQTT 1 | Higher where a delay does more harm |
+| ISRs only move data or notify a task | Keeps interrupts short |
+| Speaker driven by a timer ISR | The ADC and DAC DMA both need I2S0, and the mic uses it |
+| Status queue of length 1, overwritten | Readers only need the latest status, and control never waits |
+| Status lines dropped if the USB buffer is full | An unplugged cable cannot stall the host task |
 
-## Current state (16 Dec)
+## Tested
 
-| Part | State |
-| --- | --- |
-| Host protocol, host app, stats, timing, evidence logging | Working on one board (`host-protocol` branch) |
-| Audio (mic, ADPCM, jitter buffer, speaker) | In the walkie's capture and playback tasks; not yet tested between two boards |
-| Bluetooth link | Audio and control both go over BLE (`ble_link.c`); builds, not yet tested on two boards. Test with `ble_ping` first |
-| Control / floor arbitration | In; passes the laptop tests (`arbiter_sim`, `control_sim`), not yet tested on two boards |
+- Two boards: audio and talk control over BLE.
+- Overload: with the stress task using 90.9% of core 1, capture stayed at 20 ms
+  and there were no underruns (`evidence/logs/stress-test.csv`).
+- Host disconnect during a call (`evidence/logs/`).
+- MQTT: messages from board A received on the course broker.
+
+Not yet measured: audio timing with Wi-Fi on.
