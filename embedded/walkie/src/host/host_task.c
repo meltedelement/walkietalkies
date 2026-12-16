@@ -17,6 +17,13 @@
 #define UART_BUF_SIZE  1024
 #define REPORT_DRAIN_MS 200   /* 1 kB TX buffer drains in ~90 ms at 115200 */
 
+/* The board the laptop is plugged into: A, unless built as board B */
+#ifdef BOARD_IS_B
+#define HOST_SELF BOARD_B
+#else
+#define HOST_SELF BOARD_A
+#endif
+
 /* Drop the line if it does not fit: never wait on the host. */
 static void send_line(const char *s)
 {
@@ -54,10 +61,20 @@ static void handle_line(const char *line)
     command_t cmd = {0};
     char reply[HOST_LINE_MAX];
 
-    switch (protocol_parse(line, &cmd, reply, sizeof(reply))) {
+    switch (protocol_parse(line, HOST_SELF, &cmd, reply, sizeof(reply))) {
     case PARSE_QUEUE:
-        /* Board A's settings, and everything for board B (A's control task
-         * relays it over BLE; B's stats report comes back the same way). */
+        /* A command for the other board can only go over the BLE link. If it
+         * is down, refuse now rather than hold the command: a held one would
+         * change the other board seconds later, at a surprising moment. The
+         * link state comes from the latest status (the control task fills it). */
+        if (cmd.target != HOST_SELF) {
+            status_t st;
+            if (xQueuePeek(g_status_queue, &st, 0) != pdTRUE || !st.link) {
+                strncpy(reply, "err link down", sizeof(reply));
+                break;
+            }
+        }
+        /* This board's vol/mute, or a command A's control task relays to B */
         if (xQueueSend(g_cmd_queue, &cmd, 0) != pdTRUE) {
             strncpy(reply, "err busy", sizeof(reply));
         }
@@ -66,10 +83,11 @@ static void handle_line(const char *line)
         if (cmd.type == CMD_STRESS) {
             stress_set(cmd.value != 0);
         } else {
-            /* "stats a": reply first, then the report, then "end" */
+            /* "stats <this board>": reply first, then the report, then "end" */
             static char report[STATS_REPORT_MAX];
             stats_report(report, sizeof(report));
-            send_line("ok stats a\n");
+            strncat(reply, "\n", sizeof(reply) - strlen(reply) - 1);
+            send_line(reply);
             send_report(report);
             strncpy(reply, "end", sizeof(reply));
         }
@@ -122,7 +140,7 @@ void host_task(void *arg)
         if ((int32_t)(xTaskGetTickCount() - next_status) >= 0) {
             next_status += pdMS_TO_TICKS(HOST_STATUS_PERIOD_MS);
             if (xQueuePeek(g_status_queue, &st, 0) == pdTRUE) {
-                protocol_format_status(&st, status_buf, sizeof(status_buf));
+                protocol_format_status(&st, HOST_SELF, status_buf, sizeof(status_buf));
                 send_line(status_buf);
             }
         }

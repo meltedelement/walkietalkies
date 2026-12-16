@@ -14,11 +14,12 @@ STATUS_PREFIX = "st "
 INT_FIELDS = ("vol", "level", "rx", "lost", "under", "over", "busy", "age")
 
 COMMAND_HELP = """\
-board is a or b, e.g. "vol b 4"
+board is a or b, e.g. "vol b 4" (b needs link up)
 vol <board> 0-10       playback volume
 mute <board> on|off    silence the speaker
 stress <board> on|off  CPU hog for the overload test
-stats <board>          task timing and stack report
+stats a                task timing and stack report (of the board
+                       the laptop is plugged into)
 quit                   leave the host app"""
 
 

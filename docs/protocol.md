@@ -30,14 +30,22 @@ no channels any more.
 | `vol <a\|b> <0-10>` | Playback volume | `ok vol a=<n>` |
 | `mute <a\|b> on\|off` | Silence the speaker | `ok mute a=on` |
 | `stress <a\|b> on\|off` | CPU hog in a low-priority task | `ok stress a=on` |
-| `stats a` | Task timing and stack report | `ok stats a`, the report, then `end` |
-| `stats b` | Same, from board B, relayed by A | `ok stats b` now; report later (format TBD with the relay) |
+| `stats a` | Task timing and stack report of the board the laptop is on | `ok stats a`, the report, then `end` |
+| `stats b` | Not relayed (1–2 kB is not worth sending over BLE): plug the laptop into board B and type `stats b` there | on A: `err stats b: plug the laptop into board B` |
 | anything else | Nothing changes | `err <reason>` |
+
+Commands for board B need the BLE link: while the status line shows
+`link=down`, A answers them with `err link down` straight away instead of
+holding them (a held command would change B seconds later, at a surprising
+moment). With the link up, `ok` means A accepted the command; B's section of
+the status line shows the change within about 200 ms.
 
 Error replies: `err unknown command`, `err board must be a or b`,
 `err wrong number of arguments`, `err vol must be 0-10`,
-`err mute must be on or off`, `err stress must be on or off`, `err busy`
-(command queue full), `err empty`.
+`err mute must be on or off`, `err stress must be on or off`,
+`err link down`, `err stats b: plug the laptop into board B`, `err busy`
+(command queue full), `err empty`. With the laptop on board B (a `-DBOARD_IS_B`
+build), commands for A get `err only board A relays: plug the laptop into board A`.
 
 Status, device to host, 5 times a second, one line for both boards:
 
@@ -46,6 +54,9 @@ st link=up floor=A | A state=TX vol=6 mute=off level=412 rx=1250 lost=3 under=0 
 ```
 
 Before B's counters have reached A, B's section is just `B none`.
+With the laptop plugged into board B (for testing), A's section is always
+`A none`: only B sends its counters over BLE, so B never has A's. B's own
+section then has no `age`.
 
 | Field | Meaning |
 | --- | --- |

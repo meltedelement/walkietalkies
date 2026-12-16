@@ -43,7 +43,7 @@ typedef enum {
     CMD_VOL,     /* value: 0-10                                        */
     CMD_MUTE,    /* value: 1 = on, 0 = off                             */
     CMD_STRESS,  /* value: 1 = on, 0 = off (only queued for board B)   */
-    CMD_STATS,   /* value unused         (only queued for board B)     */
+    CMD_STATS,   /* value unused. Never queued: answered by the host task of the board the laptop is on */
 } cmd_type_t;
 
 typedef struct {
