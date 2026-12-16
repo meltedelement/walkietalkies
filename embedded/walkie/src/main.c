@@ -9,6 +9,10 @@
 #include "control.h"
 #include "host.h"
 #include "stats.h"
+#include "telemetry_enable.h"
+#if MQTT_ENABLED
+#include "telemetry_task.h"
+#endif
 
 QueueHandle_t g_tx_queue;
 QueueHandle_t g_rx_queue;
@@ -46,6 +50,10 @@ void app_main(void)
     xTaskCreatePinnedToCore(host_task,     "host",     STACK_HOST,     NULL, PRIO_HOST,     NULL, CORE_COMMS);
     xTaskCreatePinnedToCore(stats_task,    "stats",    STACK_STATS,    NULL, PRIO_STATS,    NULL, CORE_COMMS);
     xTaskCreatePinnedToCore(stress_task,   "stress",   STACK_STRESS,   NULL, PRIO_STRESS,   NULL, STRESS_CORE);
+
+#if MQTT_ENABLED
+    xTaskCreatePinnedToCore(mqtt_task,     "mqtt",     STACK_MQTT,     NULL, PRIO_MQTT,     NULL, CORE_COMMS);
+#endif
 
     ptt_isr_init();  /* after g_control_task exists, so the ISR has a task to notify */
 }

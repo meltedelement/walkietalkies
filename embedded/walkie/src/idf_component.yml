@@ -1,0 +1,3 @@
+# ESP-IDF 6 ships the MQTT client as a separate component
+dependencies:
+  espressif/mqtt: "^1.0.0"

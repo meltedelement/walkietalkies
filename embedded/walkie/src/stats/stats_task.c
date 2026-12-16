@@ -35,7 +35,7 @@ static const struct { const char *name; uint32_t size; } STACK_SIZES[] = {
     { "capture",  STACK_CAPTURE  }, { "playback", STACK_PLAYBACK },
     { "control",  STACK_CONTROL  }, { "radio",    STACK_RADIO    },
     { "host",     STACK_HOST     }, { "stats",    STACK_STATS    },
-    { "stress",   STACK_STRESS   },
+    { "stress",   STACK_STRESS   }, { "mqtt",     STACK_MQTT     },
 };
 
 static uint32_t stack_size(const char *name)
