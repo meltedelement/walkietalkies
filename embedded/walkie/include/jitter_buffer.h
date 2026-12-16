@@ -5,5 +5,5 @@
 
 void jb_reset(void);
 /* Returns true and fills pkt if a packet should be played now;
- * false means play silence (still priming, or an underrun). */
+ * false means play silence. */
 bool jb_next(audio_packet_t *pkt, bool *underrun);

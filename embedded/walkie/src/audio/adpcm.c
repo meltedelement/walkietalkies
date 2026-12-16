@@ -1,7 +1,6 @@
 /**
- * adpcm.c - standard IMA ADPCM, 4 bits per sample, low nibble first.
- * Check the encoder against the one in stream.cpp (and listen.py's decoder)
- * with a recorded block before trusting it; replace it if they differ.
+ * adpcm.c - IMA ADPCM (adaptive differential pulse code modulation)
+ * compression, 4 bits per sample, low nibble first.
  */
 #include "adpcm.h"
 
@@ -45,7 +44,7 @@ static uint8_t encode_one(adpcm_state_t *st, int16_t sample)
     if (diff >= s)      { code |= 4; diff -= s; }
     if (diff >= s >> 1) { code |= 2; diff -= s >> 1; }
     if (diff >= s >> 2) { code |= 1; }
-    step(st, code);  /* keep encoder state identical to the decoder's */
+    step(st, code);  /* keeps encoder and decoder in step */
     return code;
 }
 

@@ -6,3 +6,5 @@ CONFIG_FREERTOS_GENERATE_RUN_TIME_STATS=y
 CONFIG_FREERTOS_USE_STATS_FORMATTING_FUNCTIONS=y
 # Keep log output quiet on the host port; protocol lines start with "st " / "ok" / "err"
 CONFIG_LOG_DEFAULT_LEVEL_WARN=y
+# The speaker ISR calls the DAC driver 16,000 times a second: keep it in RAM, not flash
+CONFIG_DAC_CTRL_FUNC_IN_IRAM=y
