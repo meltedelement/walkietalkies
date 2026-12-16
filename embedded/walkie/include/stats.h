@@ -14,4 +14,4 @@ typedef enum { TIMING_CAPTURE, TIMING_PLAYBACK, TIMING_COUNT } timing_ch_t;
 void timing_init(void);
 void timing_block_start(timing_ch_t ch);  /* pin high + record period    */
 void timing_block_end(timing_ch_t ch);    /* pin low  + record work time */
-size_t timing_report(char *buf, size_t len);
+size_t timing_report(char *buf, size_t len);  /* once per stats period: starts the next one */

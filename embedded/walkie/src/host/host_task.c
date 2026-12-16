@@ -15,6 +15,7 @@
 
 #define HOST_UART      UART_NUM_0
 #define UART_BUF_SIZE  1024
+#define REPORT_DRAIN_MS 200   /* 1 kB TX buffer drains in ~90 ms at 115200 */
 
 /* Drop the line if it does not fit: never wait on the host. */
 static void send_line(const char *s)
@@ -43,6 +44,9 @@ static void send_report(const char *report)
         if (!nl) uart_write_bytes(HOST_UART, "\n", 1);
         p += len;
     }
+    /* Let the buffer drain so the "end" line and the next status line have
+     * room and are not dropped by send_line(). Bounded like the writes. */
+    uart_wait_tx_done(HOST_UART, pdMS_TO_TICKS(REPORT_DRAIN_MS));
 }
 
 static void handle_line(const char *line)
