@@ -21,6 +21,7 @@
  */
 #include <string.h>
 #include "esp_log.h"
+#include "freertos/FreeRTOS.h"
 #include "freertos/semphr.h"
 #include "host/ble_hs.h"
 #include "nimble/nimble_port.h"
