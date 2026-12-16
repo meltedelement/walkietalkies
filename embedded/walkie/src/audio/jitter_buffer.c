@@ -1,8 +1,4 @@
-/**
- * jitter_buffer.c - Audio role.
- * The RX queue is the buffer. Wait until JB_START_PACKETS are queued (60 ms),
- * then play one per block. If it runs dry, count an underrun and re-prime.
- */
+/** jitter_buffer.c - holds playback until a few packets are queued in the RX queue. */
 #include "config.h"
 #include "jitter_buffer.h"
 
@@ -19,7 +15,7 @@ bool jb_next(audio_packet_t *pkt, bool *underrun)
 
     if (!s_playing) {
         if (uxQueueMessagesWaiting(g_rx_queue) < JB_START_PACKETS) {
-            return false;  /* still priming: silence, not an underrun */
+            return false;  /* still filling */
         }
         s_playing = true;
     }
@@ -28,8 +24,7 @@ bool jb_next(audio_packet_t *pkt, bool *underrun)
         return true;
     }
 
-    /* Ran dry mid-stream. TODO: tell apart "talker released PTT" from a real
-     * underrun, e.g. by a gap of more than RX_ACTIVE_TIMEOUT_MS. */
+    /* Ran dry: refill before playing again. */
     s_playing = false;
     *underrun = true;
     return false;

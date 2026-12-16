@@ -9,6 +9,10 @@
 #define BLOCK_MS             20
 #define SAMPLES_PER_BLOCK    (SAMPLE_RATE_HZ * BLOCK_MS / 1000)   /* 320 */
 
+/* ---------- Speaker ---------- */
+#define SPEAKER_TIMER_HZ     10000000  /* 0.1 us ticks: 625 per sample at 16 kHz */
+#define DAC_SILENCE          128       /* middle of the DAC's 0-255 range        */
+
 /* ---------- Cores ---------- */
 #define CORE_AUDIO           1   /* hard 20 ms deadlines, nothing else that can stall */
 #define CORE_COMMS           0   /* Wi-Fi/ESP-NOW stack already lives here            */
