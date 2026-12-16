@@ -6,7 +6,7 @@ Energy with push-to-talk buttons. Mic audio is sampled at 16 kHz, compressed
 over USB shows live status for both boards and sends commands to either;
 board A relays board B's over BLE. FreeRTOS on ESP-IDF, written in C.
 
-Design and reasons: `docs/architecture.md`. Requirements and evidence:
+Design and reasons: `docs/architecture.md`; optional MQTT telemetry: `docs/mqtt.md`. Requirements and evidence:
 `docs/requirements-map.md`.
 
 ## Repository layout

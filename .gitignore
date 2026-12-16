@@ -7,6 +7,9 @@ sdkconfig.firebeetle32*
 managed_components/
 dependencies.lock
 
+# Wi-Fi password and broker login
+mqtt_secrets.h
+
 # Python
 __pycache__/
 *.pyc

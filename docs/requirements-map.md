@@ -13,7 +13,7 @@ Evidence files are in `evidence/` (see `evidence/logs/README.md`).
 | 5 | Sensor or actuator | SEN0487 mic (ADC), speaker (DAC via timer ISR), PTT button, LED | Speaker driver plays a test tone in `tone_test` (audio role's test, not re-checked here); mic, PTT and the full walkie still to show | [ ] |
 | 6 | Host link with own protocol, display + commands, survives disconnects | USB serial text protocol to board A (`docs/protocol.md`); commands name a board (A will relay B's over BLE); `host/walkie_host.py` split-screen app, reconnects by itself | `evidence/logs/disconnect-reset.csv`: cable pull and reset button, status back within 0.3 s / 0.9 s, app never restarted. Mid-call version once audio works | [x] |
 | 7 | Evidence of timing | Timing pins (GPIO16/17), timing log per 5 s and since boot, `stress a on` overload test | `stress-test.csv`: stress task 94% of core 1, audio periods unchanged. Still needed: scope screenshots of the timing pins | [ ] |
-| Optional | MQTT + Grafana in its own task | `stats/mqtt_task.c` (stub) | Grafana panel | [ ] |
+| Optional | MQTT + Grafana in its own task | `stats/mqtt_task.c`: board A publishes link stats over Wi-Fi every 5 s to the course broker, buffering while offline (`docs/mqtt.md`) | Messages seen on the course broker. Still needed: saved log, timing with Wi-Fi on, Grafana panel | [ ] |
 | Stretch | RT tasks on one core, comms on the other | Audio + control on core 1; BLE, host, stats on core 0 | `stats a` core column (`stress-test.csv`) | [x] |
 
 ## Notes for the interview

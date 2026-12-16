@@ -31,6 +31,7 @@
 #define PRIO_HOST            3   /* display only, must survive the cable being pulled */
 #define PRIO_STATS           1   /* reporting only                                   */
 #define PRIO_BLELINK         6   /* control messages between boards: human-speed, but above host */
+#define PRIO_MQTT            1   /* optional telemetry: nothing depends on it         */
 #define PRIO_STRESS          2   /* CPU hog for the overload test, below everything real */
 
 /* ---------- Stack sizes in bytes (replace with measured high-water marks + margin) ---------- */
@@ -42,6 +43,7 @@
 #define STACK_STATS          4096
 #define STACK_BLELINK        3072
 #define STACK_STRESS         2048
+#define STACK_MQTT           4096
 
 /* ---------- Queues ---------- */
 #define TX_QUEUE_LEN         8   /* 160 ms of audio */
@@ -85,6 +87,12 @@
 #define HOST_STATUS_PERIOD_MS 200  /* 5 status lines per second */
 #define HOST_LINE_MAX        64   /* command and reply lines */
 #define HOST_STATUS_MAX      320  /* status line with both boards, worst case ~280 */
+
+/* ---------- MQTT telemetry (optional, src/stats/mqtt_task.c) ---------- */
+#define MQTT_PERIOD_MS       5000
+#define MQTT_ACK_TIMEOUT_MS  3000  /* no acknowledgement by then: keep the sample, try later */
+#define MQTT_ACK_POLL_MS     20
+#define TELEMETRY_BUF_LEN    60    /* samples kept while offline: 5 minutes, then oldest go */
 
 /* ---------- Stats / stress ---------- */
 #define STATS_PERIOD_MS      5000

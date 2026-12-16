@@ -1,0 +1,300 @@
+{
+ "uid": "walkie",
+ "title": "Walkie-talkie link",
+ "time": {
+  "from": "now-15m",
+  "to": "now"
+ },
+ "refresh": "5s",
+ "schemaVersion": 39,
+ "panels": [
+  {
+   "id": 1,
+   "type": "timeseries",
+   "title": "Audio packets received (total)",
+   "datasource": {
+    "type": "influxdb",
+    "uid": "walkie"
+   },
+   "gridPos": {
+    "x": 0,
+    "y": 0,
+    "w": 12,
+    "h": 8
+   },
+   "fieldConfig": {
+    "defaults": {
+     "custom": {
+      "showPoints": "auto",
+      "spanNulls": false
+     }
+    },
+    "overrides": []
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "walkie"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "board A",
+     "query": "SELECT \"a_rx\" FROM \"walkie\" WHERE $timeFilter"
+    },
+    {
+     "refId": "B",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "walkie"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "board B",
+     "query": "SELECT \"b_rx\" FROM \"walkie\" WHERE $timeFilter"
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "type": "timeseries",
+   "title": "Packets lost (total)",
+   "datasource": {
+    "type": "influxdb",
+    "uid": "walkie"
+   },
+   "gridPos": {
+    "x": 12,
+    "y": 0,
+    "w": 12,
+    "h": 8
+   },
+   "fieldConfig": {
+    "defaults": {
+     "custom": {
+      "showPoints": "auto",
+      "spanNulls": false
+     }
+    },
+    "overrides": []
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "walkie"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "board A",
+     "query": "SELECT \"a_lost\" FROM \"walkie\" WHERE $timeFilter"
+    },
+    {
+     "refId": "B",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "walkie"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "board B",
+     "query": "SELECT \"b_lost\" FROM \"walkie\" WHERE $timeFilter"
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "type": "timeseries",
+   "title": "Playback underruns",
+   "datasource": {
+    "type": "influxdb",
+    "uid": "walkie"
+   },
+   "gridPos": {
+    "x": 0,
+    "y": 8,
+    "w": 12,
+    "h": 8
+   },
+   "fieldConfig": {
+    "defaults": {
+     "custom": {
+      "showPoints": "auto",
+      "spanNulls": false
+     }
+    },
+    "overrides": []
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "walkie"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "board A",
+     "query": "SELECT \"a_under\" FROM \"walkie\" WHERE $timeFilter"
+    },
+    {
+     "refId": "B",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "walkie"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "board B",
+     "query": "SELECT \"b_under\" FROM \"walkie\" WHERE $timeFilter"
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "type": "timeseries",
+   "title": "Capture overruns",
+   "datasource": {
+    "type": "influxdb",
+    "uid": "walkie"
+   },
+   "gridPos": {
+    "x": 12,
+    "y": 8,
+    "w": 12,
+    "h": 8
+   },
+   "fieldConfig": {
+    "defaults": {
+     "custom": {
+      "showPoints": "auto",
+      "spanNulls": false
+     }
+    },
+    "overrides": []
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "walkie"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "board A",
+     "query": "SELECT \"a_over\" FROM \"walkie\" WHERE $timeFilter"
+    },
+    {
+     "refId": "B",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "walkie"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "board B",
+     "query": "SELECT \"b_over\" FROM \"walkie\" WHERE $timeFilter"
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "type": "timeseries",
+   "title": "Mic level",
+   "datasource": {
+    "type": "influxdb",
+    "uid": "walkie"
+   },
+   "gridPos": {
+    "x": 0,
+    "y": 16,
+    "w": 12,
+    "h": 8
+   },
+   "fieldConfig": {
+    "defaults": {
+     "custom": {
+      "showPoints": "auto",
+      "spanNulls": false
+     }
+    },
+    "overrides": []
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "walkie"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "board A",
+     "query": "SELECT \"a_level\" FROM \"walkie\" WHERE $timeFilter"
+    },
+    {
+     "refId": "B",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "walkie"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "board B",
+     "query": "SELECT \"b_level\" FROM \"walkie\" WHERE $timeFilter"
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "type": "timeseries",
+   "title": "Link and floor",
+   "datasource": {
+    "type": "influxdb",
+    "uid": "walkie"
+   },
+   "gridPos": {
+    "x": 12,
+    "y": 16,
+    "w": 12,
+    "h": 8
+   },
+   "fieldConfig": {
+    "defaults": {
+     "custom": {
+      "showPoints": "auto",
+      "spanNulls": false
+     }
+    },
+    "overrides": []
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "walkie"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "link up",
+     "query": "SELECT \"link\" FROM \"walkie\" WHERE $timeFilter"
+    },
+    {
+     "refId": "B",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "walkie"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "floor (1=A, 2=B)",
+     "query": "SELECT \"floor\" FROM \"walkie\" WHERE $timeFilter"
+    }
+   ]
+  }
+ ]
+}

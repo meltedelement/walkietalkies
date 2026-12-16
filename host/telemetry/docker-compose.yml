@@ -1,0 +1,31 @@
+# Local broker + database + Grafana for the walkie telemetry (docs/mqtt.md).
+#   docker compose up -d      Grafana: http://localhost:3000
+# Everything listens on this laptop only. For the board to reach the broker:
+#   MQTT_BIND=0.0.0.0 docker compose up -d   (anonymous broker: own hotspot only)
+services:
+  mosquitto:
+    image: docker.io/library/eclipse-mosquitto:2
+    volumes: ["./mosquitto.conf:/mosquitto/config/mosquitto.conf:ro,z"]
+    ports: ["${MQTT_BIND:-127.0.0.1}:${MQTT_PORT:-1883}:1883"]
+  influxdb:
+    image: docker.io/library/influxdb:1.8
+    environment:
+      INFLUXDB_DB: walkie
+      INFLUXDB_REPORTING_DISABLED: "true"
+  telegraf:
+    image: docker.io/library/telegraf:1.33
+    volumes: ["./telegraf.conf:/etc/telegraf/telegraf.conf:ro,z"]
+    depends_on: [mosquitto, influxdb]
+    restart: unless-stopped
+  grafana:
+    image: docker.io/grafana/grafana:11.4.0
+    ports: ["127.0.0.1:3000:3000"]
+    environment:
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+      GF_ANALYTICS_CHECK_FOR_UPDATES: "false"
+      GF_ANALYTICS_CHECK_FOR_PLUGIN_UPDATES: "false"
+    volumes:
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro,z
+      - ./grafana/dashboards:/var/lib/grafana/dashboards:ro,z
