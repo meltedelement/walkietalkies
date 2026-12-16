@@ -55,10 +55,13 @@ size_t timing_report(char *buf, size_t len)
 {
     static const char *NAMES[] = { "capture", "playback" };
     size_t used = 0;
-    for (int i = 0; i < TIMING_COUNT && used < len; i++) {
-        used += snprintf(buf + used, len - used,
+    for (int i = 0; i < TIMING_COUNT && used + 1 < len; i++) {
+        int r = snprintf(buf + used, len - used,
                          "timing %s period_min=%lldus period_max=%lldus work_max=%lldus\n",
                          NAMES[i], s_t[i].min_period_us, s_t[i].max_period_us, s_t[i].max_work_us);
+        if (r < 0) break;
+        /* snprintf returns the length it wanted; never count past the buffer */
+        used += (size_t)r < len - used ? (size_t)r : len - used - 1;
     }
     return used;
 }

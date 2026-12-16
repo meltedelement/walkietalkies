@@ -28,10 +28,10 @@ static void send_line(const char *s)
 }
 
 /*
- * The stats report is about 1 kB, as big as the whole TX buffer, so it is
- * sent a line at a time and waits for room. Only on request, and the UART
- * always drains at 115200 baud (no flow control), so the wait is bounded:
- * about 90 ms for the whole report. The next status line is just late.
+ * The stats report is 1-2 kB, more than the 1 kB TX buffer, so it is sent
+ * a line at a time and waits for room. Only on request, and the UART always
+ * drains at 115200 baud (no flow control), so the wait is bounded: under
+ * 180 ms for the largest report. The next status line is just late.
  */
 static void send_report(const char *report)
 {
@@ -63,7 +63,7 @@ static void handle_line(const char *line)
             stress_set(cmd.value != 0);
         } else {
             /* "stats a": reply first, then the report, then "end" */
-            static char report[1024];
+            static char report[STATS_REPORT_MAX];
             stats_report(report, sizeof(report));
             send_line("ok stats a\n");
             send_report(report);
