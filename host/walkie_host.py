@@ -7,7 +7,9 @@ Split screen in the terminal:
     middle  commands you sent and the board's replies
     bottom  the command line you type into; status updates never touch it
 
-Reconnects by itself after a board reset or a pulled cable.
+Reconnects by itself after a board reset or a pulled cable. When the board
+restarts, its ~30 start-up messages are shown as one "[board reset: ...]"
+line; the --log file still gets every one of them.
 
     python walkie_host.py /dev/cu.usbserial-XXXX
     python walkie_host.py /dev/cu.usbserial-XXXX --log             # evidence/logs/session-<time>.csv
@@ -26,6 +28,7 @@ import argparse
 import csv
 import curses
 import queue
+import re
 import threading
 import time
 from collections import deque
@@ -44,6 +47,13 @@ UI_TICK_MS = 50        # screen refresh / keyboard poll interval
 PROMPT = "command: "
 MIN_ROWS, MIN_COLS = 10, 40
 STATUS_ROWS = 3       # link/floor, board A, board B
+
+# Start-up messages from the ESP32 ROM, e.g. "ets Jun  8 2016", "rst:0x1 (...)",
+# "load:0x3fff0040,len:6272", and the bootloader's/app's "I (27) boot: ..." lines.
+ROM_LINE = re.compile(r"^(ets |rst:0x|configsip:|clk_drv:|mode:|load:0x|entry 0x|ho \d|csum )")
+INFO_LINE = re.compile(r"^I \(\d+\) ")
+RESET_REASON = re.compile(r"^rst:0x[0-9a-f]+ \((\w+)\)")
+NORMAL_RESETS = ("POWERON_RESET",)  # power-up, reset button, or the flasher
 
 DEFAULT_LOG_DIR = Path(__file__).resolve().parent.parent / "evidence" / "logs"
 
@@ -151,6 +161,7 @@ class App:
         self.session_log = log
         self.connected = False        # port is open
         self.announced = False        # data has arrived since the port opened
+        self.booting = False          # inside the board's start-up messages
         self.status: dict | None = None
         self.status_time = 0.0
         self.log: deque[tuple[str, int]] = deque(maxlen=LOG_LINES)
@@ -185,13 +196,19 @@ class App:
         self.add_log("help                   show this list again", curses.A_DIM)
 
     def put(self, row: int, col: int, text: str, attr: int = 0) -> None:
-        """Write text clipped to the window (curses errors at the last cell)."""
+        """Write text clipped to the window (curses errors at the last cell).
+
+        Control characters are shown as "?": line noise (a cable being
+        plugged in, a wrong baud rate) can contain NUL bytes, and curses
+        raises ValueError on those, which would close the app.
+        """
         _, cols = self.scr.getmaxyx()
         if col >= cols - 1:
             return
+        text = "".join(c if c.isprintable() else "?" for c in text)
         try:
             self.scr.addnstr(row, col, text, cols - 1 - col, attr)
-        except curses.error:
+        except (curses.error, ValueError):
             pass
 
     # ---------- incoming data ----------
@@ -220,6 +237,8 @@ class App:
             if kind == "line" and value and not self.announced:
                 self.announced = True
                 self.add_log(f"[connected to {self.link.port}]", self.color(GREEN))
+            if kind == "line" and value and self.boot_line(value):
+                continue
             if kind == "line" and value:
                 status = parse_status(value)
                 if status is not None:
@@ -229,6 +248,29 @@ class App:
                     self.add_log(f"< {value}", self.color(RED))
                 else:
                     self.add_log(f"< {value}")
+
+    def boot_line(self, line: str) -> bool:
+        """True if line is a start-up message, to be hidden.
+
+        Shows one "[board reset: <reason>]" line per restart instead. The
+        "I (n) ..." info lines are hidden only during start-up; warnings and
+        errors (W/E) always show, so a start-up problem is not hidden.
+        """
+        if ROM_LINE.match(line):
+            self.booting = True
+            reason = RESET_REASON.match(line)
+            if reason:
+                why = reason.group(1)
+                if why in NORMAL_RESETS:
+                    self.add_log(f"[board reset: {why}, power or reset button]", self.color(YELLOW))
+                else:
+                    self.add_log(f"[board reset: {why}, crash or watchdog?]", self.color(RED) | curses.A_BOLD)
+                self.status = None
+            return True
+        if self.booting and INFO_LINE.match(line):
+            return True
+        self.booting = False
+        return False
 
     # ---------- keyboard ----------
 
