@@ -30,3 +30,21 @@ not caused by stress. Likely Wi-Fi start-up in the old ESP-NOW radio code.
 
 Caveat: capture and playback are still stubs (they keep the timing and
 the timing pins, but do no ADC/DAC work yet).
+
+## disconnect-reset.csv (2026-12-16, one board)
+
+Requirement 6: the host link survives disconnects. The host app was left
+running throughout; nothing was restarted by hand.
+
+| t (s) | What happened | What the log shows |
+| --- | --- | --- |
+| 0.0 | App started | `connected`, status at 5 lines/s |
+| 11.5 | USB cable pulled | last status 11.47, `disconnected` at 11.76 (0.3 s later) |
+| 19.8 | Cable plugged back in | `connected` at 19.80, first status at 20.09 (0.3 s later) |
+| 29.1 | Reset button pressed | boot messages (`rst:0x1 (POWERON_RESET)`) at 29.08, status again at 29.81 |
+| 36.0 | `quit` | |
+
+The only gaps in the status lines are the unplugged time (8.6 s) and the
+reset (0.9 s including the reboot). Pulling the cable also powers the board
+off, so it rebooted while unplugged; its boot messages were sent before
+the port reopened, so only the reset-button reboot shows them.
