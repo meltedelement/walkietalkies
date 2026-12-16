@@ -19,10 +19,11 @@ typedef enum {
     CTRL_REL   = 2,  /* B -> A: my button is up                                 */
     CTRL_FLOOR = 3,  /* A -> B: the floor is now `floor`, or the answer to REQ  */
     /* 0x10 and up are relay messages (host commands, stats). */
-    CTRL_CMD   = 0x10,  /* A -> B: a host command for board B. Fits the 3-byte
-                         * message by reusing two fields: `floor` holds the
-                         * cmd_type_t and `req_id` holds the value (0-255).
-                         * PROPOSAL: agree this with the Host role.            */
+    CTRL_CMD   = 0x10,  /* A -> B: a host command for board B, a cmd_msg_t:
+                         * which command, and its value (0-255). Only CMD_VOL,
+                         * CMD_MUTE and CMD_STRESS are relayed; "stats" is
+                         * answered by the host task on the board the laptop is
+                         * plugged into and never crosses the link.            */
     CTRL_STATUS = 0x11, /* B -> A: B's counters, a status_msg_t (19 bytes)      */
 } ctrl_type_t;
 
@@ -35,6 +36,18 @@ typedef struct __attribute__((packed)) {
 } ctrl_msg_t;
 
 _Static_assert(sizeof(ctrl_msg_t) == 3, "control message must be 3 bytes");
+
+/* CTRL_CMD read by what its fields mean. The same 3 bytes as ctrl_msg_t, so
+ * nothing on the wire changes; it only gives the bytes sensible names. */
+typedef struct __attribute__((packed)) {
+    uint8_t type;    /* CTRL_CMD                                     */
+    uint8_t cmd;     /* cmd_type_t: CMD_VOL, CMD_MUTE or CMD_STRESS  */
+    uint8_t value;   /* 0-255                                        */
+} cmd_msg_t;
+
+_Static_assert(sizeof(cmd_msg_t) == sizeof(ctrl_msg_t), "same size as ctrl_msg_t");
+_Static_assert(offsetof(cmd_msg_t, cmd)   == offsetof(ctrl_msg_t, floor),  "cmd shares floor's byte");
+_Static_assert(offsetof(cmd_msg_t, value) == offsetof(ctrl_msg_t, req_id), "value shares req_id's byte");
 
 /* B's counters for the laptop's status line, sent B -> A about 5 times a second.
  * 19 bytes: with the 3-byte ATT header it fills the 23-byte default BLE packet,
@@ -60,7 +73,8 @@ _Static_assert(sizeof(status_msg_t) == 19, "status message must be 19 bytes");
 
 typedef union {
     uint8_t      type;
-    ctrl_msg_t   msg;       /* CTRL_REQ, CTRL_REL, CTRL_FLOOR, CTRL_CMD */
+    ctrl_msg_t   msg;       /* CTRL_REQ, CTRL_REL, CTRL_FLOOR */
+    cmd_msg_t    cmd;       /* CTRL_CMD (same 3 bytes, read by meaning) */
     status_msg_t status;    /* CTRL_STATUS */
     uint8_t      raw[CTRL_FRAME_MAX];
 } ctrl_frame_t;

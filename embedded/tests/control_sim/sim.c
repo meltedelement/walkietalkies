@@ -358,6 +358,24 @@ static void s_no_link_press(uint32_t ms)
 
 /* ---------- B's counters arriving over BLE ---------- */
 
+static void s_relay_wire_bytes(uint32_t ms)      /* the exact bytes sent to B: 10 <cmd> <value> */
+{
+    AT(50) send_to(BOARD_B, CMD_VOL, 4);
+    AT(70) {
+        static const uint8_t want[3] = { 0x10, CMD_VOL, 4 };
+        CHECK(ctrl_out_n == 1 && memcmp(&ctrl_out[0], want, 3) == 0);
+        CHECK(sizeof(ctrl_msg_t) == 3);
+    }
+}
+
+static void s_stats_b_not_relayed(uint32_t ms)   /* the host answers stats itself: nothing crosses the link */
+{
+    AT(50)  send_to(BOARD_B, CMD_STATS, 0);
+    AT(100) { CHECK(ctrl_out_n == 0); }
+    AT(110) send_to(BOARD_B, CMD_VOL, 2);        /* other commands for B still go */
+    AT(140) { CHECK(ctrl_out_n == 1 && ctrl_out[0].floor == CMD_VOL); }
+}
+
 static void s_b_status(uint32_t ms)
 {
     AT(30)  { CHECK(!last_status.b_valid); }                                     /* nothing yet: "B none" */
@@ -473,6 +491,8 @@ static const scenario_t SCENARIOS[] = {
     { "audio from B keeps the floor",      s_b_audio_keeps_floor, 1000, false },
     { "link drops while talking",          s_link_down,          300, false },
     { "press with no link only blinks",    s_no_link_press,      300, false },
+    { "relayed command bytes on the wire", s_relay_wire_bytes,   100, false },
+    { "stats for B is never relayed",      s_stats_b_not_relayed, 200, false },
     { "B's counters arrive and age",       s_b_status,           450, false },
     { "B's counters stale after link drop", s_b_status_survives_link_drop, 350, false },
 #else

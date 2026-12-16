@@ -80,20 +80,23 @@ static void apply_local(const command_t *cmd)
     case CMD_VOL:    s_volume = clamp_u8(cmd->value, MAX_VOLUME); playback_set_volume(s_volume); break;
     case CMD_MUTE:   s_muted  = cmd->value != 0;                                                break;
     case CMD_STRESS: s_stress = cmd->value != 0; stress_set(s_stress);                          break;
-    case CMD_STATS:  /* TODO: B's report back to A needs a relay message that can carry text */  break;
+    case CMD_STATS:  break;   /* answered by the host task on the board the laptop is on; never relayed */
     }
 }
 
 /* A command for the other board: send it over the link (board A only; B has
- * no laptop, so nothing is ever addressed to A on B). Fits ctrl_msg_t: see CTRL_CMD. */
+ * no laptop, so nothing is ever addressed to A on B). See CTRL_CMD in ctrl_msg.h. */
 static void relay(const command_t *cmd)
 {
-    ctrl_msg_t m = {
-        .type   = CTRL_CMD,
-        .floor  = (uint8_t)cmd->type,
-        .req_id = clamp_u8(cmd->value, UINT8_MAX),
+    if (cmd->type == CMD_STATS) return;   /* the host answers it itself; B never gets one */
+
+    ctrl_frame_t f = {0};
+    f.cmd = (cmd_msg_t){
+        .type  = CTRL_CMD,
+        .cmd   = (uint8_t)cmd->type,
+        .value = clamp_u8(cmd->value, UINT8_MAX),
     };
-    radio_send_ctrl(&m);
+    radio_send_ctrl(&f.msg);   /* same 3 bytes */
 }
 
 static void apply_command(const command_t *cmd)
@@ -135,7 +138,7 @@ static void drain_ctrl_messages(uint32_t now)
         switch (f.type) {
         case CTRL_CMD:
             if (THIS_ROLE == ROLE_B) {           /* relayed by A: apply as our own */
-                command_t cmd = { .target = THIS_BOARD, .type = (cmd_type_t)f.msg.floor, .value = f.msg.req_id };
+                command_t cmd = { .target = THIS_BOARD, .type = (cmd_type_t)f.cmd.cmd, .value = f.cmd.value };
                 apply_local(&cmd);
             }
             break;
