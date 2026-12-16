@@ -1,8 +1,4 @@
-/**
- * playback_task.c - Audio role.
- * Every 20 ms: take one packet from the jitter buffer (or silence), decode,
- * apply volume, write to the DAC. Core 1, priority 10.
- */
+/** playback_task.c - decodes received packets, applies volume and writes to the DAC. */
 #include <string.h>
 #include "common.h"
 #include "config.h"
@@ -20,11 +16,9 @@ void     playback_set_volume(uint8_t vol) { s_volume = vol > MAX_VOLUME ? MAX_VO
 void     playback_set_mute(bool muted)    { s_muted = muted; }
 uint32_t playback_underruns(void)         { return s_underruns; }
 
-/* TODO: set up dac_continuous on PIN_DAC at SAMPLE_RATE_HZ (DMA), so writes
- * block until there is room and pace this task. */
+/* Stubs: DAC setup and output. */
 static void dac_init(void) {}
 
-/* TODO: convert int16 -> 8-bit unsigned and write SAMPLES_PER_BLOCK to the DAC. */
 static void dac_write_block(const int16_t *pcm)
 {
     (void)pcm;
@@ -47,7 +41,6 @@ void playback_task(void *arg)
     dac_init();
     jb_reset();
 
-    /* TEMP: paced by vTaskDelayUntil until the DAC DMA write paces the loop. */
     TickType_t last_wake = xTaskGetTickCount();
 
     for (;;) {

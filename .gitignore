@@ -20,3 +20,8 @@ __pycache__/
 # Recordings made while testing (keep the ones used as evidence in evidence/)
 *.wav
 !evidence/**/*.wav
+
+# Personal study notes and the project guide (kept locally, not part of the repo)
+Walkie-talkie project development guide.*
+docs/planning/audio-notes.md
+docs/planning/audio-plan.md

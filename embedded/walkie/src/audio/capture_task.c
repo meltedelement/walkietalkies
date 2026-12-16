@@ -1,8 +1,4 @@
-/**
- * capture_task.c - Audio role.
- * Every 20 ms: take one block of mic samples, remove DC, ADPCM-encode,
- * push to the TX queue (never blocking). Core 1, priority 10.
- */
+/** capture_task.c - reads mic samples, ADPCM-encodes them and queues packets. */
 #include <stdlib.h>
 #include "common.h"
 #include "config.h"
@@ -19,21 +15,7 @@ void     capture_set_tx(bool enabled) { s_tx_enabled = enabled; }
 uint16_t capture_level(void)          { return s_level; }
 uint32_t capture_overruns(void)       { return s_overruns; }
 
-/*
- * TODO (DMA): set up the adc_continuous driver on ADC1_CH0 at SAMPLE_RATE_HZ
- * with a frame of SAMPLES_PER_BLOCK and register this as on_conv_done.
- * Interrupt context: notify the task and return, nothing else.
- *
- * static bool IRAM_ATTR on_conv_done(adc_continuous_handle_t h,
- *                                    const adc_continuous_evt_data_t *ev, void *arg)
- * {
- *     BaseType_t woken = pdFALSE;
- *     vTaskNotifyGiveFromISR(g_capture_task, &woken);
- *     return woken == pdTRUE;
- * }
- */
-
-/* TODO: read the block from the ADC driver. Stub fills silence. */
+/* Stub: fills silence. */
 static void read_block(int16_t *pcm)
 {
     for (int i = 0; i < SAMPLES_PER_BLOCK; i++) {
@@ -41,7 +23,7 @@ static void read_block(int16_t *pcm)
     }
 }
 
-/* TODO: port the DC-removal filter from stream.cpp. */
+/* Stub: DC removal. */
 static void remove_dc(int16_t *pcm)
 {
     (void)pcm;
@@ -65,8 +47,6 @@ void capture_task(void *arg)
     adpcm_state_t enc = {0};
     uint16_t seq = 0;
 
-    /* TEMP: paced by vTaskDelayUntil until the DMA callback is in.
-     * Replace with: ulTaskNotifyTake(pdTRUE, portMAX_DELAY); */
     TickType_t last_wake = xTaskGetTickCount();
 
     for (;;) {
@@ -79,13 +59,12 @@ void capture_task(void *arg)
 
         if (s_tx_enabled) {
             pkt.seq       = seq++;
-            pkt.predictor = enc.predictor;  /* state at packet start: each packet decodes alone */
+            pkt.predictor = enc.predictor;  /* so each packet decodes alone */
             pkt.index     = enc.index;
-            /* pkt.channel is filled in by the radio task */
             adpcm_encode(&enc, pcm, SAMPLES_PER_BLOCK, pkt.data);
 
             if (xQueueSend(g_tx_queue, &pkt, 0) != pdTRUE) {
-                s_overruns++;  /* radio fell behind: drop, never wait */
+                s_overruns++;  /* queue full: drop, don't block */
             }
         }
 
