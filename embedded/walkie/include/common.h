@@ -99,6 +99,4 @@ extern QueueHandle_t g_status_queue;  /* control -> host,    status_t (len 1) */
 extern QueueHandle_t g_ctrl_tx_queue; /* control -> radio,   ctrl_frame_t: to the other board */
 extern QueueHandle_t g_ctrl_rx_queue; /* radio -> control,   ctrl_frame_t: from the other board */
 
-extern TaskHandle_t g_capture_task;
-extern TaskHandle_t g_playback_task;
 extern TaskHandle_t g_control_task;

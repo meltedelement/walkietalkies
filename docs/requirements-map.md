@@ -12,8 +12,8 @@ Evidence files are in `evidence/` (see `evidence/logs/README.md`).
 | 4 | Real-time acquisition and control that never fails | Mic sampled by ADC DMA at 16 kHz, speaker fed by a 16 kHz timer, 20 ms blocks on core 1 at priority 10 | `stress-test.csv`: during a real call, stress task 90.9% of core 1, capture 19995–20004 µs, 2020 packets with `lost=0 under=0 over=0` | [x] |
 | 5 | Sensor or actuator | SEN0487 mic (ADC), speaker (DAC via timer ISR), PTT button (GPIO27), LED (GPIO2) | Live demo; mic `level` and `rx` counts in every log; PTT and LED tested on both boards | [x] |
 | 6 | Host link with own protocol, display + commands, survives disconnects | USB serial text protocol to board A (`docs/protocol.md`); commands name a board, A relays B's over BLE; `host/walkie_host.py` split-screen app, reconnects by itself | `call-host-closed.csv`: port closed for 7.1 s mid-call, A kept receiving (+360 packets), no reset. `disconnect-reset.csv`: cable pull and reset button, status back within 0.5 s / 0.9 s, BLE link to B back within 1.4 s | [x] |
-| 7 | Evidence of timing | Timing pins (GPIO16/17), timing log per 5 s and since boot, `stress a on` overload test | `stress-test.csv` (above). Optional extra: scope screenshots of the timing pins (`evidence/scope/` is empty) | [x] |
-| Optional | MQTT + Grafana in its own task | `stats/mqtt_task.c` (stub, not started) | — | [ ] |
+| 7 | Evidence of timing | Timing pins (GPIO16/17), timing log per 5 s and since boot, `stress a on` overload test | `stress-test.csv` (above) | [x] |
+| Optional | MQTT + Grafana in its own task | Not done | — | [ ] |
 | Stretch | RT tasks on one core, comms on the other | Audio + control on core 1; BLE, host, stats on core 0 | `stats a` core column (`stress-test.csv`) | [x] |
 
 ## Notes for the interview

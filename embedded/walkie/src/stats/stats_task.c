@@ -149,7 +149,6 @@ void stats_task(void *arg)
         memcpy(s_report, scratch, sizeof(s_report));
         xSemaphoreGive(s_lock);
 
-        /* TODO (optional): hand a summary to mqtt_task via a queue */
         vTaskDelay(pdMS_TO_TICKS(STATS_PERIOD_MS));
     }
 }

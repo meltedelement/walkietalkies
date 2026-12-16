@@ -14,12 +14,10 @@ Design and reasons: `docs/architecture.md`. Requirements and evidence:
 | Folder | Contents | Submission |
 | --- | --- | --- |
 | `embedded/walkie/` | Main firmware, one folder per role under `src/` | Zip 1 (with `tests/`) |
-| `embedded/tests/` | Small standalone targets for build steps 1–2 | Zip 1 |
-| `embedded/legacy/` | Working BLE streaming / WAV recording firmware (fallback demo) | – |
-| `firmware/` | Prebuilt `.bin` files, flashed with `flash.sh` | – |
-| `host/` | Laptop app and existing Python tools | Zip 2 |
+| `embedded/tests/` | Laptop simulators (`*_sim`, `*_test` with a Makefile) and small hardware test targets (`tone_test`, `loopback_test`, `ble_ping`) | Zip 1 |
+| `host/` | Laptop app (`walkie_host.py`) | Zip 2 |
 | `docs/` | Requirement map, protocols, wiring, architecture diagram | Slides |
-| `evidence/` | Scope screenshots, timing logs, run-time stats, build size | Slides |
+| `evidence/` | Timing and disconnect logs, run-time stats, build size | Slides |
 | `slides/` | Interview deck | Deck |
 
 ## Who owns what
@@ -35,25 +33,24 @@ Design and reasons: `docs/architecture.md`. Requirements and evidence:
 
 | Task | Priority | Core | Trigger | Stack (bytes) | Min free, measured |
 | --- | --- | --- | --- | --- | --- |
-| Capture | 10 | 1 | ADC DMA block, every 20 ms | 4096 | 3460 |
-| Playback | 10 | 1 | Speaker ISR frees a buffer, every 20 ms | 4096 | 3460 |
-| Radio (audio over BLE) | 7 | 0 | TX queue item / BLE receive | 4096 | measure again |
-| BLE link (`blelink`) | 6 | 0 | Control message on `g_ctrl_tx_queue` | 3072 | 2556 |
-| Control | 5 | 1 | PTT notification / command queue | 3072 | 2548 |
-| Host comms | 3 | 0 | Serial line / status every 200 ms | 4096 | 2904 |
-| Stress (test only) | 2 | 1 | `stress a on` | 2048 | 1608 |
-| Stats | 1 | 0 | Every 5 s | 4096 | 2976 |
+| Capture | 10 | 1 | ADC DMA block, every 20 ms | 4096 | 2836 |
+| Playback | 10 | 1 | Speaker ISR frees a buffer, every 20 ms | 4096 | 3148 |
+| Radio (audio over BLE) | 7 | 0 | TX queue item / BLE receive | 4096 | 3384 |
+| BLE link (`blelink`) | 6 | 0 | Control message on `g_ctrl_tx_queue` | 3072 | 1612 |
+| Control | 5 | 1 | PTT notification / command queue | 3072 | 2408 |
+| Host comms | 3 | 0 | Serial line / status every 200 ms | 4096 | 2900 |
+| Stress (test only) | 2 | 1 | `stress a on` | 2048 | 1520 |
+| Stats | 1 | 0 | Every 5 s | 4096 | 2904 |
 
 | Interrupt | Does | Hands over with |
 | --- | --- | --- |
 | PTT button (GPIO any edge) | Nothing but notify | `xTaskNotifyFromISR` → control task debounces |
 | Speaker timer, 16 kHz | Writes one sample to the DAC | `vTaskNotifyGiveFromISR` once per 20 ms block → playback task |
-| ADC conversion done (planned) | Nothing but notify | `vTaskNotifyGiveFromISR` → capture task |
+| Mic ADC DMA frame done | Nothing but notify (a second callback counts frames dropped when the pool is full) | `vTaskNotifyGiveFromISR` → capture task |
 
 Numbers live in `embedded/walkie/include/config.h`. "Min free" is from the
-`stats a` report (`evidence/logs/stress-test.csv`, 16 Dec), taken when capture
-and playback were stubs and audio went over ESP-NOW. Both have changed since:
-measure all of them again.
+`stats a` report on board A (`evidence/logs/stress-test.csv`, 16 Dec, real
+audio over BLE, lowest of the three reports in that log).
 
 ## Build and flash
 
@@ -70,14 +67,6 @@ If you built before Bluetooth was added, delete `embedded/walkie/sdkconfig.fireb
 first: `sdkconfig.defaults` is only read when that file does not exist.
 
 The project path must not contain spaces: ESP-IDF refuses to build there.
-
-Everyone else, from the repo root:
-
-```bash
-sh flash.sh walkie_a   # board A, or walkie_b for board B
-```
-
-`flash.sh` is the existing script; copy it to the repo root (not in the repo yet).
 
 ## Host app
 
@@ -101,11 +90,5 @@ the app for the list. Full protocol: `docs/protocol.md`.
 
 1. Two boards talking with push-to-talk; laptop shows both boards' status and changes each board's volume.
 2. Press both buttons: the second is refused (`busy` goes up), the first keeps talking.
-3. `stress a on` with the scope running: audio period and `under=0 over=0` unchanged; `stats a` shows the stress task taking ~94% of core 1.
-4. Pull the host cable mid-call: audio keeps flowing; the app reconnects by itself.
-
-## Team
-
-- Audio: _name_
-- Bluetooth and control: _name_
-- Host and evidence: _name_
+3. `stress a on` mid-call: `stats a` shows the stress task taking ~90% of core 1, while the capture and playback periods stay at 20 ms and `under=0 over=0`.
+4. Quit the host app mid-call and start it again: audio keeps flowing and the counters carry on (pulling A's cable would power A off). Pull the cable afterwards to show the app reconnects by itself.

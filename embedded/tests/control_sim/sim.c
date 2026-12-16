@@ -61,7 +61,7 @@ QueueHandle_t g_cmd_queue    = (QueueHandle_t)3;
 QueueHandle_t g_status_queue = (QueueHandle_t)4;
 QueueHandle_t g_ctrl_tx_queue = (QueueHandle_t)5;
 QueueHandle_t g_ctrl_rx_queue = (QueueHandle_t)6;
-TaskHandle_t  g_capture_task, g_playback_task, g_control_task;
+TaskHandle_t  g_control_task;
 
 /* ---------- Test actions, called from scripts ---------- */
 
