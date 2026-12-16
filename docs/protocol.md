@@ -1,6 +1,6 @@
 # Protocols
 
-## ESP-NOW audio packet (166 bytes, every 20 ms)
+## Audio packet (166 bytes, every 20 ms, over BLE)
 
 Defined as `audio_packet_t` in `embedded/walkie/include/common.h`.
 
@@ -9,10 +9,10 @@ Defined as `audio_packet_t` in `embedded/walkie/include/common.h`.
 | 0 | `seq` | u16 | Packet counter; a gap = lost packets, filled with silence |
 | 2 | `predictor` | i16 | ADPCM decoder start value, so each packet decodes on its own |
 | 4 | `index` | u8 | ADPCM step index |
-| 5 | `channel` | u8 | Talk channel 0–9; receivers ignore other channels |
+| 5 | `channel` | u8 | Unused since channels were dropped: send 0. Kept so the packet stays 166 bytes (`common.h` still calls it the talk channel) |
 | 6 | `data` | 160 × u8 | 320 samples at 16 kHz, 4 bits each, low nibble first |
 
-8.3 kB/s, about 66 kbit/s on air.
+8.3 kB/s, about 66 kbit/s of payload. One packet per BLE write or notification needs an ATT MTU of at least 169 bytes (166 + 3 bytes of ATT header).
 
 ## Host protocol (USB serial, 115200 baud, one line per message)
 

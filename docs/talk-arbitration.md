@@ -1,7 +1,7 @@
 # Push-to-talk and talk arbitration
 
 Spec for the PTT buttons, their ISR, and how the two boards decide who may
-talk. For whoever owns the PTT ISR and the control task (Radio and control).
+talk. For whoever owns the PTT ISR and the control task (Bluetooth and control).
 
 ## Context
 
