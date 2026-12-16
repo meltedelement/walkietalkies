@@ -9,6 +9,10 @@
 #define BLOCK_MS             20
 #define SAMPLES_PER_BLOCK    (SAMPLE_RATE_HZ * BLOCK_MS / 1000)   /* 320 */
 
+/* ---------- Mic ---------- */
+#define MIC_OVERSAMPLE       2   /* ADC runs at 32 kHz: its DMA driver refuses less than 20 kHz */
+#define MIC_POOL_FRAMES      4   /* frames that can wait for the capture task: 80 ms */
+
 /* ---------- Speaker ---------- */
 #define SPEAKER_TIMER_HZ     10000000  /* 0.1 us ticks: 625 per sample at 16 kHz */
 #define DAC_SILENCE          128       /* middle of the DAC's 0-255 range        */
