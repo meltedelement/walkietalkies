@@ -15,3 +15,10 @@ bool radio_send_ctrl(const ctrl_msg_t *m)
 {
     return xQueueSend(g_ctrl_tx_queue, m, 0) == pdTRUE;  /* full: dropped, never wait */
 }
+
+/* Receive side. Same rule as the ESP-NOW callback: copy into a queue and
+ * return; the control task does the work. */
+bool radio_on_ctrl_msg(const ctrl_msg_t *m)
+{
+    return xQueueSend(g_ctrl_rx_queue, m, 0) == pdTRUE;
+}

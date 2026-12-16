@@ -16,8 +16,11 @@ typedef enum {
     CTRL_REQ   = 1,  /* B -> A: my button is down, may I talk?                  */
     CTRL_REL   = 2,  /* B -> A: my button is up                                 */
     CTRL_FLOOR = 3,  /* A -> B: the floor is now `floor`, or the answer to REQ  */
-    /* 0x10 and up are reserved for relay messages (host commands, stats):
-     * the Host role adds them here. */
+    /* 0x10 and up are relay messages (host commands, stats). */
+    CTRL_CMD   = 0x10,  /* A -> B: a host command for board B. Fits the 3-byte
+                         * message by reusing two fields: `floor` holds the
+                         * cmd_type_t and `req_id` holds the value (0-255).
+                         * PROPOSAL: agree this with the Host role.            */
 } ctrl_type_t;
 
 typedef struct __attribute__((packed)) {

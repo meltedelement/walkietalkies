@@ -2,6 +2,7 @@
 #pragma once
 #include <stdbool.h>
 #include <stdint.h>
+#include "ctrl_msg.h"
 
 void radio_init(void);          /* Wi-Fi station + ESP-NOW + broadcast peer; call before tasks */
 void radio_task(void *arg);
@@ -9,3 +10,11 @@ void radio_set_channel(uint8_t ch);
 uint32_t radio_rx_count(void);
 uint32_t radio_lost_count(void);
 bool radio_rx_active(void);     /* a packet arrived in the last RX_ACTIVE_TIMEOUT_MS */
+
+/* Link to the other board, for the control task (ctrl_link.c). Nothing here blocks. */
+bool radio_link_up(void);                      /* is the board-to-board link connected      */
+void radio_set_link(bool up);                  /* called by whatever owns the link          */
+bool radio_send_ctrl(const ctrl_msg_t *m);     /* queue a message for the other board;
+                                                  false if the queue is full (dropped)      */
+bool radio_on_ctrl_msg(const ctrl_msg_t *m);   /* the link's receive callback calls this:
+                                                  copies into g_ctrl_rx_queue and returns   */

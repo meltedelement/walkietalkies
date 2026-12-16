@@ -36,6 +36,7 @@
 #define RX_QUEUE_LEN         8
 #define RAW_RX_QUEUE_LEN     8   /* ESP-NOW callback -> radio task */
 #define CMD_QUEUE_LEN        8
+#define CTRL_QUEUE_LEN       8   /* board-to-board control messages, each direction */
 #define JB_START_PACKETS     3   /* jitter buffer: start playing at 60 ms queued */
 
 /* ---------- Control ---------- */
@@ -46,6 +47,13 @@
 #define DEFAULT_CHANNEL      0
 #define MAX_VOLUME           10
 #define MAX_CHANNEL          9
+
+/* ---------- Talk arbitration (docs/talk-arbitration.md) ---------- */
+#define FLOOR_PEER_TIMEOUT_MS 500   /* A frees the floor if B sends no audio for this long    */
+#define FLOOR_REQ_TIMEOUT_MS  500   /* B gives up if A has not answered its REQ in this time  */
+#define MAX_TALK_MS           60000 /* free the floor after this long held; 0 = no limit      */
+#define LED_BLINK_MS          300   /* blink after a refused press: total time ...            */
+#define LED_BLINK_HALF_MS     50    /* ... and on/off phase length                            */
 
 /* ---------- Host link ---------- */
 #define HOST_BAUD            115200
