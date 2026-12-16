@@ -33,17 +33,16 @@ Design and reasons: `docs/architecture.md`. Requirements and evidence:
 
 ## Tasks
 
-| Task | Priority | Core | Trigger | Stack |
-| --- | --- | --- | --- | --- |
 | Task | Priority | Core | Trigger | Stack (bytes) | Min free, measured |
 | --- | --- | --- | --- | --- | --- |
-| Capture | 10 | 1 | ADC DMA block, every 20 ms | 4096 | 3464 |
-| Playback | 10 | 1 | Speaker ISR frees a buffer, every 20 ms | 4096 | 3488 |
-| BLE (task `radio` in the code) | 7 | 0 | TX queue item / BLE receive | 4096 | 3376 |
-| Control | 5 | 1 | PTT notification / command queue | 3072 | 2568 |
-| Host comms | 3 | 0 | Serial line / status every 200 ms | 4096 | 3140 |
-| Stress (test only) | 2 | 1 | `stress a on` | 2048 | 1600 |
-| Stats | 1 | 0 | Every 5 s | 4096 | 3288 |
+| Capture | 10 | 1 | ADC DMA block, every 20 ms | 4096 | 3460 |
+| Playback | 10 | 1 | Speaker ISR frees a buffer, every 20 ms | 4096 | 3460 |
+| Radio (audio, ESP-NOW) | 7 | 0 | TX queue item / ESP-NOW receive | 4096 | 3200 |
+| BLE link (`blelink`) | 6 | 0 | Control message on `g_ctrl_tx_queue` | 3072 | 2556 |
+| Control | 5 | 1 | PTT notification / command queue | 3072 | 2548 |
+| Host comms | 3 | 0 | Serial line / status every 200 ms | 4096 | 2904 |
+| Stress (test only) | 2 | 1 | `stress a on` | 2048 | 1608 |
+| Stats | 1 | 0 | Every 5 s | 4096 | 2976 |
 
 | Interrupt | Does | Hands over with |
 | --- | --- | --- |
